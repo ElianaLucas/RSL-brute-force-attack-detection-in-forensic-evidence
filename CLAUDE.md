@@ -76,3 +76,10 @@ Key definitions in `01_Protocolo`:
 ## Known inconsistency to keep in mind
 
 The search strings in `Cadena búsqueda .docx` are the earlier version (no wildcards). The strings in `02_Busqueda` and in the `01_Protocolo` PICOC blocks are a reformulated v1.0 with wildcards and extra terms (e.g. `"login attempt*"`, `IoT`, `detect*`). When quoting "the" search string, use the one that was actually executed for that database, as recorded in `02_Busqueda`. Point out any mismatch rather than silently harmonizing it.
+
+## Actualización 2026-11-26 (repositorio y artículo)
+
+- El artículo vigente es `articuloQ3/versiones/Articulo_ADCAIJ.tex` (único .tex del proyecto). El PDF para el docente es `articuloQ3/Lucas_Eliana_articulo_avance.pdf`.
+- Repositorio Git local con remoto `origin` (GitHub, público). El `git push` lo hace la autora (requiere su inicio de sesión). `.gitignore` excluye los PDF de `FASE 4 - TEXTOS COMPLETOS`, la carpeta `correciones` y los temporales de LaTeX.
+- Datos y protocolo irán a Zenodo (no OSF). OpenAlex se conserva solo para localizar textos de acceso abierto y estimar la cadena. Declaración de IA: Claude Sonnet 5.5 (razonamiento medio) y Rayyan, con datos por confirmar por la autora.
+- Guía de pasos pendientes: `FASE 3 - BUSQUEDA INFORMACIÓN EN BDD/EVIDENCIAS Y CONTROL/Guia_pasos_pendientes_y_Zenodo.md`. Cambios del cuarto avance: `articuloQ3/Cambios_cuarto_avance.md`.
