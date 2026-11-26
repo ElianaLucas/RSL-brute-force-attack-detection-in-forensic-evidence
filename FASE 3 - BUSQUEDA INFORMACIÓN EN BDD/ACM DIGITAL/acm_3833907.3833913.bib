@@ -1,0 +1,17 @@
+@inproceedings{10.1145/3833907.3833913,
+author = {Liu, Chang and Guo, Zixuan and Liu, Di and Meng, Sunfanyu},
+title = {One-Class Autoencoder Anomaly Detection on CICIDS2017: Thresholding, Failure Modes, and an Entity-Time Aggregation Patch},
+year = {2026},
+isbn = {9798400724282},
+publisher = {Association for Computing Machinery},
+address = {New York, NY, USA},
+url = {https://doi.org/10.1145/3833907.3833913},
+doi = {10.1145/3833907.3833913},
+abstract = {Neural-network-based intrusion detection promises better generalization to evolving threats, but practical cyber defense often faces scarce labels and extreme class imbalance. One-class anomaly detection is therefore attractive: models learn benign behavior and flag deviations as suspicious. We study a one-class autoencoder (AE) for flow-based intrusion detection under a strict benign-only protocol for both training and threshold calibration on a CICIDS2017-based benchmark, focusing on a deployment-level question: how to calibrate reconstruction-error scores into alerts while maintaining coverage across heterogeneous attack families. We find that validation normal reconstruction errors are heavy-tailed, making mean-plus-k-standard-deviation rules (μ + 2σ, μ + 3σ) overly conservative and yielding zero recall across all tested latent sizes, whereas quantile thresholds provide predictable alert-volume control and tunable precision-recall trade-offs. At the best operating point (latent dimension 24 with a p90 threshold), the AE achieves AUC = 0.901 and F1 = 0.766 (precision 0.901, recall 0.666). Per-attack analysis shows strong coverage for volumetric attacks (DoS recall up to 0.896; DDoS recall up to 0.637 under p95), but persistent blind spots for stealthier behaviors (brute-force and port-scan recall near zero), indicating a weak-signal failure mode in per-flow reconstruction scoring. Finally, we evaluate a minimal post-hoc mitigation via entity-time aggregation in a multi-day setting (train/validate on Monday benign traffic; test on Tuesday): window-level aggregation recovers SSH brute-force detection (SSH-Patator detected in 2/2 attack windows at p95 with 10–30 s windows), while overly short windows reduce recall.},
+booktitle = {Proceedings of the 2026 10th International Conference on High Performance Compilation, Computing and Communications},
+pages = {33–39},
+numpages = {7},
+keywords = {network intrusion detection, one-class anomaly detection, autoencoder, reconstruction error, threshold calibration, CICIDS2017, attack-type analysis, entity-time aggregation},
+location = {Jinan, China},
+series = {HP3C '26}
+}

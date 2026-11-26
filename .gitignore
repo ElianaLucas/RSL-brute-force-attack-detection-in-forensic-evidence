@@ -1,0 +1,18 @@
+# Textos completos de editoriales (derechos de autor): se citan por DOI, no se redistribuyen
+FASE 4 - TEXTOS COMPLETOS/**/*.pdf
+FASE 4 - TEXTOS COMPLETOS/*.pdf
+
+# Informes con datos de terceros o comentarios privados (Turnitin y revisión del tutor)
+FASE 3 - BUSQUEDA INFORMACIÓN EN BDD/EVIDENCIAS Y CONTROL/articuloQ3/correciones/
+
+# Archivos temporales de LaTeX y de Office
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+~$*
+Thumbs.db
+desktop.ini

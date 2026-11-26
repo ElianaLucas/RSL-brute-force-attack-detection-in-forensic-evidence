@@ -1,0 +1,60 @@
+R0025|IN|cuant|Precisión por clase con árbol de decisión: FTP-Patator 99,9 % y SSH-Patator 99,8 % (CICIDS2017, capa de aplicación).
+R0047|IN|cual|La clase Metasploit Brute Force SSH presenta más errores de clasificación que las demás (matriz de confusión, RT-IoT2022).
+R0049|IN|cuant|Detección específica de fuerza bruta SSH con XGBoost, RF y SVM, validación cruzada de 5 pliegues en CSE-CIC-IDS2018 (SSH frente a benigno).
+R0052|IN|cuant|Fuerza bruta frente a normal en MSCAD: ANN con exactitud, precisión, recall y F1 de 99,97 %; CNN con F1 de 88,06 %.
+R0057|IN|cual|AGAE (autoencoder no supervisado) muestra mayor capacidad de detección frente a la fuerza bruta tradicional; AUC promedio 0,961.
+R0058|IN|cuant|La fuerza bruta contra MQTT se detecta casi por completo con modelos de árboles (F1 = 0,97).
+R0064|IN|cual|Recall alto en clases minoritarias como brute-force (MQTT-IoT-IDS2020, ensamble federado).
+R0066|IN|cuant|Detección de fuerza bruta en MQTT con aprendizaje profundo: exactitud superior al 99 % entre normal y fuerza bruta.
+R0083|IN|cual|Mantiene un recall alto en clases raras como brute force-ftp (clasificación multiclase).
+R0087|IN|cuant|Precisión, recall y F1 del 100 % en todas las clases, incluida la fuerza bruta (Random Forest; advierte riesgo de sobreajuste).
+R0094|IN|cual|Compara exactitud, tasa de detección y FPR por clase, incluida Brute force SSH, en ISCX2012.
+R0096|IN|cual|Clasificación fuerte por clase, incluida Brute Force (CICIoT2023, cápsulas); declara análisis de precisión y recall por clase.
+R0107|IN|cuant|SSH-Patator se detecta solo en el 0,49 % de las instancias de ataque (29 de 5897; CICIDS2017, división por grupos).
+R0113|IN|cual|La matriz de confusión muestra errores entre las clases Bruteforce y Benign (IDS con DRL).
+R0114|IN|cual|HMM neuronal semisupervisado para la fuerza bruta SSH y FTP; supera a las líneas base de ML y DL en F1, precisión y recall.
+R0150|IN|cuant|Exactitud de detección de la fuerza bruta del 91,5 % (Trans-GAN, CICIoT23).
+R0157|IN|cuant|Con umbrales por clase, FTP-BruteForce alcanza una reducción de costo del 98,16 % (CIC-IDS2018, XGBoost).
+R0162|IN|cuant|Control C7. Modelos simples con AUC y AUPRC superiores a 0,99 para la fuerza bruta SSH y FTP en CSE-CIC-IDS2018.
+R0166|IN|cuant|Detección específica de fuerza bruta: árbol de decisión con exactitud del 99,96 %, KNN 99,80 %, LR 95,55 % y NB 87,51 %.
+R0174|IN|cuant|Detección específica de la fuerza bruta FTP (CSE-CIC-IDS2018): RF y LR con exactitud, precisión, recall y F1 superiores al 99,9 %.
+R0182|IN|cuant|Para la fuerza bruta: exactitud 0,9999, precisión 1,0, F 0,9997 y FAR 0,0 (Oversampling + EHO + Deep Forest).
+R0192|IN|cual|Añadir LBP mejora la tasa de detección de DT y RF en los ataques de fuerza bruta.
+R0194|IN|cuant|Detección de fuerza bruta SSH y FTP con aprendizaje federado: exactitud del 99,997 %.
+R0198|IN|cual|Declara resultados detallados por clase, incluidos los intentos de fuerza bruta (CIC-IDS-2017, RF + DNN).
+R0211|IN|cuant|Fuerza bruta HTTPS en una red troncal: TPR de 0,938 y FPR de 10^-4 con características a nivel de paquete.
+R0212|IN|cuant|Random Forest alcanza una precisión del 74,5 % para la fuerza bruta web (CICIDS2017).
+R0214|IN|cual|La fuerza bruta cifrada (HIKARI-2021) se detecta mejor con características TLS y X.509 que con encabezados IP y TCP (exactitud, recall y F1).
+R0217|IN|cuant|Las reglas derivadas por ML alcanzan un 100 % de detección para la fuerza bruta, frente al fallo total de Snort en FTP-Patator.
+R0224|IN|cual|Todos los modelos de DL muestran una precisión alta en la fuerza bruta SSH; GRU obtiene el mejor F1.
+R0239|IN|cuant|Control C4. CatBoost distingue tráfico benigno, fuerza bruta FTP y fuerza bruta SSH: exactitud del 99,9964 %, con FAR bajo.
+R0241|IN|cuant|Bitácoras de honeypot centradas en la adivinación de contraseñas: Isolation Forest con exactitud del 87 %.
+R0242|IN|cual|Precisión y recall altos en las cuatro clases, incluida la fuerza bruta por diccionario (CICIoT2023, CNN-BiLSTM).
+R0244|IN|cual|Mejores resultados de detección para varios ataques, incluido BruteForce (VANET, Spark).
+R0263|IN|cual|Identifica clases minoritarias como Brute-Force (ensamble, CICIoT2023).
+R0273|IN|cual|Detecta con precisión ataques como la fuerza bruta en MQTT (TabNet).
+R0276|IN|cual|Detección robusta de DDoS, fuerza bruta e inyección SQL con menos del 1 % de falsos positivos (CICIDS2017).
+R0280|IN|cuant|F1 de hasta 1,0 en los escenarios de fuerza bruta (benchmark industrial e IoT).
+R0281|IN|cual|El entrenamiento con ataques mixtos mejora la generalización entre días, también para la fuerza bruta (CSE-CIC-IDS2018).
+R0286|IN|cuant|Recall del 28 % para la fuerza bruta (clase minoritaria).
+R0289|IN|cual|Exactitud alta por categoría, incluida Brute-Force (RT-IoT2022, árboles regularizados).
+R0291|IN|cuant|Exactitud del 99,3 % en la fuerza bruta web y del 100 % en la fuerza bruta SSH con 15 características.
+R0294|IN|cual|El VAE en FPGA mejora la detección, en particular de los ataques Patator (FTP y SSH).
+R0298|IN|cuant|XGBoost obtiene un F1 de 0,708 en BruteForce, frente a un recall casi perfecto en DDoS, DoS y Mirai (CICIoT2023).
+R0304|IN|cuant|Clasificación de fuerza bruta SSH: RF y DT con exactitud y F1 de 0,92.
+R0305|IN|cual|Precisión y recall casi perfectos para la clase Brute Force (PCA + CNN, seis clases).
+R0321|IN|cuant|Detección de fuerza bruta con ANN y autoencoder: exactitud del 99,93 % en CICIDS-2017.
+R0328|IN|cuant|Metasploit Brute Force SSH obtiene F1 = 0 (MLP, RT-IoT2022).
+R0595|IN|cuant|Recall del 85,4 % para la fuerza bruta (INADS, infraestructura web).
+R0655|IN|cual|Exactitud por clase superior al 97 % en todas las clases de ataque, incluida la fuerza bruta (ResNet).
+R0662|IN|cuant|Metasploit Brute Force SSH obtiene 0,00 en precisión, recall y F1 (LR con SMOTE, RT-IoT2022).
+R0701|IN|cual|Evaluación sin fuga de datos: la clase de fuerza bruta FTP de CSE-CIC-IDS2018 son 54 flujos distintos repetidos; macro F1 de 0,9977-1,0 en los datasets que pasan la caracterización.
+R0835|IN|cual|El bajo desempeño se atribuye a la clase minoritaria Brute Force, parecida al tráfico normal (Random Forest, cinco clases).
+R0855|IN|cuant|El recall de BruteForce sube de 0,2419 a 0,5571 frente a RF (OVA-LightGBM, CICIoT2023 completo).
+R0907|IN|cual|Confusión menor entre Bruteforce y Bruteforce-XML (HIKARI-2021, tráfico cifrado HTTPS).
+R1112|IN|cual|Metasploit Brute Force SSH es difícil de detectar por la similitud de características (LR con SMOTE).
+R0257|EX|E6|Bloqueo de la fuerza bruta SSH con Wazuh y OPNsense (reglas sobre bitácoras); no usa un modelo de aprendizaje.
+R0334|EX|E7|Propuesta de dataset con dos clases balanceadas (normal y anomalía): la fuerza bruta no tiene resultado propio.
+R0106|EX|I5|Los modelos usan contadores de rendimiento de hardware, no tráfico de red ni bitácoras de autenticación.
+R0209|EX|I5|Los modelos usan trazas de potencia (canal lateral) del switch, no tráfico de red ni bitácoras de autenticación.
+R1099|EX|I5|Los modelos usan la información de estado del canal Wi-Fi (CSI), no tráfico de red ni bitácoras de autenticación.

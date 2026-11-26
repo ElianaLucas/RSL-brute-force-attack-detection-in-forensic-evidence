@@ -1,0 +1,1099 @@
+% ============================================================================
+% Artículo para ADCAIJ (Advances in Distributed Computing and Artificial
+% Intelligence Journal), en español.
+% Formato y normas: ADCAIJ_Template_2026_V6 (A4, márgenes 5/3/6/3 cm, Times,
+% secciones numeradas, citas autor-año APA 7, referencias alfabéticas).
+% Estructura de RSL: estructura_RSL.pdf (introducción con antecedentes;
+% metodología con diseño PICOC, calidad, extracción y síntesis; resultados por
+% pregunta con tablas k/n/% y trazabilidad; discusión por vacíos; conclusiones).
+% Compilar con pdfLaTeX (dos pasadas). Versión anterior en versiones/v1_IMRyD.tex
+% ============================================================================
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noshorthands,es-tabla,es-nodecimaldot,es-noquoting]{babel}
+\usepackage[a4paper,top=5cm,bottom=6cm,left=3cm,right=3cm,headsep=0.9cm,footskip=1.5cm]{geometry}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.05}
+
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=1.4em}
+\usepackage{caption}
+\usepackage{subcaption}
+\captionsetup{font=footnotesize,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false}
+\captionsetup[table]{position=top}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[round,semicolon,authoryear]{natbib}
+\setlength{\bibsep}{3pt}
+\setlength{\bibhang}{1.5em}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection.}{0.6em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries\itshape}{\thesubsubsection.}{0.6em}{}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\itshape}{}{0pt}{}[.]
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\titlespacing*{\paragraph}{0pt}{6pt}{0.6em}
+
+\newcommand{\cabeceraautores}{Lucas Gomez y Velasteguí-Izurieta}
+\newcommand{\cabeceratitulo}{IA para la detección forense de ataques de fuerza bruta}
+\newcommand{\pendiente}[1]{\textcolor{red}{[PENDIENTE: #1]}}
+\newcommand{\orcid}[1]{\href{https://orcid.org/#1}{[#1]}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize \cabeceraautores}
+\fancyhead[R]{\footnotesize \cabeceratitulo}
+\fancyfoot[L]{\scriptsize Advances in Distributed Computing and Artificial Intelligence Journal\\ \copyright\ Ediciones Universidad de Salamanca / cc by-nc-nd}
+\fancyfoot[R]{\footnotesize \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancypagestyle{primera}{%
+  \fancyhf{}
+  \fancyhead[L]{\footnotesize ADCAIJ. Advances in Distributed Computing and Artificial Intelligence Journal}
+  \fancyhead[R]{\footnotesize \url{http://adcaij.usal.es}}
+  \fancyfoot[L]{\scriptsize Regular Issue, Vol.~1 N.~1 (2026)\\ \copyright\ Ediciones Universidad de Salamanca / cc by-nc-nd}
+  \fancyfoot[R]{\footnotesize \thepage}}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\figurename}{Figura}
+\hypersetup{pdftitle={Inteligencia artificial en la detección forense de ataques de fuerza bruta contra servicios de autenticación de red},
+            pdfauthor={Eliana Milagros Lucas Gomez; Homero Velasteguí-Izurieta}}
+
+% Barras horizontales de dos series (conjunto total y principal)
+\newcommand{\barrasdobles}[4]{%
+\begin{tikzpicture}
+\begin{axis}[xbar, width=0.82\textwidth, height=#4, bar width=5pt, enlarge y limits=0.08,
+  xmin=0, axis x line*=bottom, axis y line*=left, ytick=data, yticklabels={#1}, y dir=reverse,
+  yticklabel style={font=\scriptsize}, xticklabel style={font=\scriptsize},
+  nodes near coords, nodes near coords style={font=\tiny},
+  legend style={at={(0.5,-0.14)}, anchor=north, legend columns=2, font=\scriptsize, draw=none},
+  xlabel={Número de estudios}, xlabel style={font=\scriptsize}]
+\addplot[fill=blue!60!black, draw=none] coordinates {#2};
+\addplot[fill=blue!25, draw=none] coordinates {#3};
+\legend{Total ($n$~=~134), Principal ($n$~=~73)}
+\end{axis}
+\end{tikzpicture}}
+
+% ============================================================================
+\begin{document}
+\thispagestyle{primera}
+
+\begin{center}
+{\LARGE\bfseries Inteligencia artificial en la detección forense de ataques de fuerza bruta contra servicios de autenticación de red. Revisión sistemática de literatura (2021-2026)\par}
+\vspace{6pt}
+{\large\itshape Artificial intelligence in the forensic detection of brute-force attacks against network authentication services. A systematic literature review (2021-2026)\par}
+\vspace{12pt}
+{\large Eliana Milagros \textsc{Lucas Gomez}\textsuperscript{a} \orcid{0009-0005-3114-1361} y
+Homero \textsc{Velasteguí-Izurieta}\textsuperscript{b} \orcid{0000-0001-5939-3361}\par}
+\vspace{6pt}
+{\small \textsuperscript{a}Carrera de Tecnología de la Información, Pontificia Universidad Católica del Ecuador, Sede Esmeraldas, Esmeraldas, Ecuador\par}
+{\small \textsuperscript{b}Escuela de Hábitat, Infraestructura y Creatividad, Pontificia Universidad Católica del Ecuador, Sede Esmeraldas, Esmeraldas, Ecuador\par}
+\vspace{2pt}
+{\small emlucas@pucese.edu.ec, homero.j.velastegui.i@pucese.edu.ec\par}
+\vspace{2pt}
+{\small Autora de correspondencia. Eliana Milagros Lucas Gomez, emlucas@pucese.edu.ec, +593\,99\,358\,3468\par}
+\end{center}
+\vspace{8pt}
+
+\noindent\rule{\textwidth}{0.6pt}\\[2pt]
+\begin{tabularx}{\textwidth}{@{}p{0.24\textwidth}@{\hspace{0.03\textwidth}}X@{}}
+\textbf{PALABRAS CLAVE} & \textbf{RESUMEN}\\[3pt]
+\raggedright\small
+Fuerza bruta;\newline detección de intrusiones;\newline aprendizaje automático;\newline aprendizaje profundo;\newline análisis forense digital;\newline SSH;\newline MQTT;\newline revisión sistemática
+&
+\small
+Esta revisión sistemática examinó cómo se aplica la inteligencia artificial (IA) a la detección de ataques de fuerza bruta contra servicios de autenticación en red y qué valor forense tienen sus resultados. Se siguió la guía de Kitchenham y Charters (2007), con un marco PICOC y la declaración PRISMA 2020, sobre Scopus, Web of Science, IEEE Xplore y ACM Digital Library. De 1121 registros (816 únicos) se incluyeron 134 estudios publicados entre 2021 y 2026, 79 evaluados a texto completo y 55 con evidencia de nivel de resumen. SSH (70 estudios) y FTP (61) concentran la evidencia, seguidos de HTTP/HTTPS (24) y MQTT (12). Predominan el aprendizaje profundo (97) y los modelos supervisados clásicos (95), evaluados sobre todo con CICIDS2017, CSE-CIC-IDS2018 y CICIoT2023. La mediana del F1 de la clase de fuerza bruta fue de 0,975, con una mediana de 0,744 en CICIoT2023 y casos con F1 nulo; dos estudios documentaron que los flujos duplicados inflan los resultados casi perfectos. Solo dos estudios se compararon con controles sin IA, cuatro trataron la trazabilidad forense de la evidencia y cinco usaron bitácoras de autenticación. A partir de estos vacíos se proponen seis criterios para seleccionar modelos en respuesta a incidentes y análisis forense digital (DFIR), que ningún estudio del corpus cumplió en conjunto.
+\end{tabularx}\\[2pt]
+\noindent\rule{\textwidth}{0.6pt}\\[2pt]
+\begin{tabularx}{\textwidth}{@{}p{0.24\textwidth}@{\hspace{0.03\textwidth}}X@{}}
+\textbf{KEYWORDS} & \textbf{ABSTRACT}\\[3pt]
+\raggedright\small
+Brute-force attack;\newline intrusion detection;\newline machine learning;\newline deep learning;\newline digital forensics;\newline SSH;\newline MQTT;\newline systematic review
+&
+\small
+This systematic review examined how artificial intelligence (AI) is applied to detect brute-force attacks against network authentication services and what forensic value its results provide. It followed the Kitchenham and Charters (2007) guidelines, a PICOC framework and PRISMA 2020 across Scopus, Web of Science, IEEE Xplore and the ACM Digital Library. From 1121 records (816 unique), 134 studies published between 2021 and 2026 were included, 79 assessed in full text and 55 with abstract-level evidence. SSH (70 studies) and FTP (61) concentrate the evidence, followed by HTTP/HTTPS (24) and MQTT (12). Deep learning (97) and classical supervised models (95) prevail, evaluated mainly on CICIDS2017, CSE-CIC-IDS2018 and CICIoT2023. The median F1-score of the brute-force class was 0.975, with a median of 0.744 on CICIoT2023 and cases with an F1 of zero; two studies documented that duplicated flows inflate near-perfect results. Only two studies compared against non-AI controls, four addressed the forensic traceability of evidence, and five used authentication logs. Building on these gaps, six criteria are proposed for selecting models in digital forensics and incident response (DFIR), none of which was met jointly by any study in the corpus.
+\end{tabularx}\\[2pt]
+\noindent\rule{\textwidth}{0.6pt}
+
+% ============================================================================
+\section{Introducción}
+
+\subsection{Antecedentes}
+
+Los servicios de autenticación expuestos en red, como Secure Shell (SSH), File Transfer Protocol (FTP), los formularios web sobre HTTP/HTTPS y los brokers Message Queuing Telemetry Transport (MQTT) del Internet de las cosas (IoT), reciben de forma continua ataques de adivinación de credenciales, entre ellos la fuerza bruta, el ataque de diccionario, el \textit{password spraying} y el \textit{credential stuffing}. \citet{park2021} analizaron durante un año los registros de un enrutador de Internet y comprobaron que más del 90\,\% de los registros correspondían a accesos no autorizados, causados sobre todo por fuerza bruta SSH desde 419 direcciones IP distintas. \citet{luxemburk2021} señalan que la prevalencia de estos ataques impide a los proveedores de servicios, como los operadores de red o de alojamiento web, depender de las defensas instaladas por sus clientes. Cuando el ataque acierta, el sistema registra el acceso como legítimo, y por eso la detección y la reconstrucción posterior forman parte de la respuesta a incidentes y del análisis forense digital (DFIR, por sus siglas en inglés), un campo donde \citet{dunsin2024} describen la inteligencia artificial (IA) y el aprendizaje automático (ML) como tecnologías todavía en una etapa inicial.
+
+Los controles tradicionales se basan en umbrales, listas negras y firmas. El modelo de \citet{park2021} detecta la fuerza bruta SSH en las bitácoras de un enrutador y pondera cada dirección IP según la frecuencia de ataques (0,01 por ataque), los días de detección (0,1 por día) y el origen (1 o 1,1) para decidir su inclusión en una lista negra. Con ese modelo se bloquearon 10\,147 direcciones en 46 días, pero 405 de las 419 direcciones (96\,\%) realizaron menos de diez intentos y no pudieron clasificarse, y los autores reconocen que el método analiza ataques ya ocurridos y no responde en tiempo real. \citet{khedkar2026} evaluaron Snort 3 con CICIDS2017 y observaron que sus reglas por defecto detectan solo el 30,27\,\% de los flujos de ataque, sin detectar FTP-Patator, y que las reglas derivadas de un clasificador de aprendizaje elevan la detección al 58,36\,\%. Los mismos autores obtuvieron un resultado análogo con Suricata 8 (30,28\,\% con las reglas por defecto, sin detección de FTP-Patator ni de SSH-Patator, y 99,76\,\% con una configuración híbrida), e indican que los resultados son específicos de la distribución de CICIDS2017 \citep{khedkar2026b}. \citet{luxemburk2021} añaden que el cifrado dificulta la detección en la red, y \citet{sharma2024} indican que la fuerza bruta distribuida es más difícil de detectar porque las direcciones y los puertos cambian y que los sistemas tradicionales suelen actuar después del evento. \citet{bucur2026} compararon un marco de prevención con Random Forest y LSTM frente a Fail2Ban en fuerza bruta SSH normal y lenta y lograron mitigar los escenarios evaluados sin falsos positivos, a cambio de una sobrecarga computacional mayor que la de Fail2Ban. Estas cifras proceden de los resúmenes de \citet{khedkar2026}, \citet{khedkar2026b}, \citet{sharma2024} y \citet{bucur2026}, cuyos textos completos no se revisaron para este apartado.
+
+Los estudios primarios sobre la detección con IA se agrupan según los datos que emplean. Sobre datasets públicos, \citet{alotibi2023} entrenaron una red neuronal artificial densa, con activaciones ReLU y una capa softmax de tres salidas, con la fuerza bruta FTP y SSH de CSE-CIC-IDS2018, con una partición de 60, 20 y 20\,\% implementada en Python y Scikit-learn, y obtuvieron una exactitud del 99,9\,\%, un F1 del 98,3\,\%, una precisión del 100\,\% y un recall del 98\,\% (p.~4-5). Su tabla comparativa reúne trabajos que, según sus referencias, abordan la denegación de servicio y la anomalía dinámica de red, y los propios autores señalan como trabajo futuro la comparación con SVM, regresión logística, árboles de decisión y Random Forest, de modo que no hay una línea base clásica. \citet{hancock2021} mostraron, según su resumen, que árboles de decisión con solo dos variables independientes superan en CSE-CIC-IDS2018 a modelos profundos publicados, con AUC y AUPRC superiores a 0,99. \citet{hajjouz2024} aplicaron CatBoost a CSE-CIC-IDS2018 y CICIDS2017 con selección de características, optimización de hiperparámetros, balanceo con SMOTENC y valores SHAP, y informaron una exactitud del 99,9964\,\%. \citet{alolaqi2025} compararon Random Forest, regresión logística e Isolation Forest con tres técnicas de selección de características y SMOTE en la fuerza bruta FTP, con valores superiores al 99,9\,\% para los dos primeros y una inferencia de 0,09\,s con regresión logística y Chi-cuadrado. \citet{otoom2023} propusieron aprendizaje profundo sobre características de flujo del dataset MQTT-IoT-IDS2020 y superaron el 99\,\% de exactitud al separar tráfico normal de fuerza bruta. Estos cinco resultados se obtienen con datasets cuya validez cuestionan \citet{engelen2021}: al revisar CICIDS2017 encontraron errores de generación del tráfico, construcción de flujos, extracción de características y etiquetado, reconstruyeron o reetiquetaron más del 20\,\% de las trazas y comprobaron con Random Forest que la clase Web Brute Force pasaba de un F1 de 0,77 a 0,95, mientras que FTP-Patator y SSH-Patator se mantenían en 0,99 o más y la exactitud global permanecía en 0,99 (p.~5). Además, su análisis preliminar de CSE-CIC-IDS2018 reveló errores en la construcción de flujos (p.~6).
+
+Con datos propios o con otro enfoque, \citet{hynek2020} propusieron detectar atacantes SSH con ML sobre flujos IP extendidos, porque la detección con NetFlow puro producía muchos falsos positivos, y para ello crearon un dataset a partir de tráfico real, tráfico legítimo con rasgos similares y una captura con bitácoras SSH de servidores en producción. \citet{luxemburk2021}, del mismo grupo, trataron la fuerza bruta HTTPS con un dataset de 1,8 millones de flujos de una red troncal combinados con tráfico de tres herramientas de ataque, un conjunto de características a nivel de paquete y un clasificador con una tasa de verdaderos positivos de 0,938 y una de falsos positivos de 10\textsuperscript{-4}. \citet{kummerow2024} entrenaron un autoencoder con transformers solo con tráfico benigno (750\,000 paquetes) de CICIDS2017 y lo probaron con 752\,600 paquetes normales y 97\,400 de fuerza bruta FTP y SSH, con un F1 del 95,4\,\% y una tasa de falsos positivos del 4,5\,\%; su aporte forense es un método que identifica qué paquetes y campos explican cada decisión, con un F$\beta$ de aproximadamente 70\,\% frente al 20\,\% de los gradientes integrados. Su limitación es que la explicación se validó con 18 muestras de ataque, con influencias esperadas basadas solo en el protocolo y la dirección MAC, y que depende de los hiperparámetros (p.~10-11).
+
+Las revisiones previas abordan el problema de forma parcial. \citet{abdulganiyu2023} revisaron los IDS en red basados en anomalías, firmas y enfoques híbridos, sin aislar la fuerza bruta. \citet{hamza2024} describen en su resumen la comparación de Naive Bayes, Random Forest y regresión logística en la fuerza bruta SSH y FTP y de estrategias de defensa. \citet{dunsin2024} analizan la IA en DFIR, desde la recuperación de datos y la reconstrucción de líneas de tiempo hasta la custodia de la evidencia, y \citet{villegas2025} aplican redes convolucionales y procesamiento de lenguaje natural al análisis forense, con precisiones del 92\,\% en patrones de imagen y del 88\,\% en extracción de texto, sin tratar la fuerza bruta. La Tabla~\ref{tab:antecedentes} resume lo que aporta cada trabajo, lo que sustenta su resultado y la limitación documentada, e indica el nivel de lectura.
+
+\begin{table}[htbp]
+\centering
+\caption{Antecedentes: aporte, resultado informado, limitación sustentada y nivel de lectura.}\label{tab:antecedentes}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.3cm}@{}}
+\toprule
+Referencia & Datos y método & Resultado informado & Limitación sustentada & Lectura\\
+\midrule
+\citet{park2021} & Bitácoras de un enrutador (un año); pesos y lista negra, sin ML & 10\,147 IP bloqueadas en 46 días & 96\,\% de las IP sin clasificar; sin respuesta en tiempo real & Texto completo\\
+\citet{khedkar2026} & Snort 3 con CICIDS2017 y reglas derivadas de un clasificador & 30,27\,\% con reglas por defecto; 58,36\,\% con reglas de ML & Resultados propios de CICIDS2017 & Resumen\\
+\citet{alotibi2023} & Red neuronal sobre FTP/SSH de CSE-CIC-IDS2018 & Exactitud 99,9\,\%; F1 98,3\,\% & Un solo dataset; sin línea base clásica & Texto completo\\
+\citet{hancock2021} & Árboles de decisión con dos variables, CSE-CIC-IDS2018 & AUC y AUPRC $>$ 0,99 & Un solo dataset & Resumen\\
+\citet{hajjouz2024} & CatBoost, SMOTENC y SHAP; CSE-CIC-IDS2018 y CICIDS2017 & Exactitud 99,9964\,\% & Datasets con errores documentados & Resumen\\
+\citet{engelen2021} & Revisión de la construcción de CICIDS2017 con Random Forest & $>$ 20\,\% de trazas corregidas; Web Brute Force de F1 0,77 a 0,95 & Alcance centrado en un dataset & Texto completo\\
+\citet{luxemburk2021} & Fuerza bruta HTTPS, 1,8 millones de flujos & TPR 0,938; FPR 10\textsuperscript{-4} & Dataset propio; sin línea base sin IA en el resumen & Resumen\\
+\citet{kummerow2024} & Autoencoder con transformers y explicación por paquete & F1 95,4\,\%; F$\beta$ $\approx$ 70\,\% & 18 muestras de ataque; sensible a hiperparámetros & Texto completo\\
+\citet{dunsin2024} & Análisis de la IA en DFIR & Custodia de la evidencia y líneas de tiempo & No trata la fuerza bruta en su resumen & Resumen\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+En la Tabla~\ref{tab:antecedentes}, seis de los nueve trabajos se apoyan en CICIDS2017 o CSE-CIC-IDS2018, y entre los antecedentes citados solo \citet{park2021}, \citet{khedkar2026} y \citet{bucur2026} contrastan la IA con un control tradicional, mientras que la evidencia que consumen los modelos (flujos, paquetes, bitácoras) varía de un estudio a otro sin una caracterización conjunta.
+
+\subsection{Justificación y vacíos de investigación}
+
+Esta revisión se dirige a quienes deben construir o elegir un modelo de inteligencia artificial para detectar ataques de fuerza bruta: investigadores que desean desarrollar y validar modelos nuevos, desarrolladores que los integran en sistemas de seguridad y profesionales de informática y de respuesta a incidentes que los operan. Con la literatura actual ninguno de ellos puede decidir con fundamento. Las métricas más altas proceden de datasets que \citet{engelen2021} muestran defectuosos, y las revisiones de IDS no separan los resultados de la clase de fuerza bruta, de modo que el investigador no sabe qué desempeño debe superar. Los antecedentes que cuantifican los controles tradicionales \citep{park2021,khedkar2026} lo hacen con un modelo de pesos o con Snort y no frente a la IA sobre los mismos datos, por lo que el desarrollador no puede estimar cuánto gana al sustituir un control en uso. La evidencia que recibe el modelo (flujos, paquetes o bitácoras) cambia de un estudio a otro, y quien opera la solución necesita que esa evidencia sea identificable y preservable según la norma ISO/IEC 27037 \citep{iso27037}. La revisión ofrece a estos lectores un panorama comparable de los modelos, los datos y los resultados, y de él derivan los criterios de selección del apartado de discusión. Los vacíos resultantes, y la pregunta de investigación que atiende cada uno, se ordenan en la Tabla~\ref{tab:vacios}.
+
+\begin{table}[htbp]
+\centering
+\caption{Vacíos de investigación, evidencia que los sustenta y pregunta que los atiende.}\label{tab:vacios}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.8cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.6cm}@{}}
+\toprule
+Vacío & Descripción & Evidencia en los antecedentes & Pregunta\\
+\midrule
+V1 & No hay síntesis del desempeño de la IA sobre la clase de fuerza bruta, y ese desempeño depende de la calidad del dataset & \citet{abdulganiyu2023}; \citet{engelen2021}; métricas casi perfectas de \citet{hajjouz2024} y \citet{alotibi2023} & RQ1, RQ4, RQ5\\
+V2 & Falta la comparación de la IA con controles tradicionales (umbrales, firmas, listas negras) con métricas comparables & \citet{park2021}; \citet{khedkar2026}; \citet{bucur2026} & RQ4\\
+V3 & No se ha sistematizado qué evidencia digital (tipos y estructura de bitácoras, flujos, paquetes) y qué datasets usan los modelos para entrenarse & Bitácoras de enrutador en \citet{park2021}, flujos en \citet{hynek2020}, paquetes en \citet{kummerow2024} & RQ3\\
+V4 & No se han caracterizado los tipos de modelos de IA aplicados, incluidos los de lógica difusa y de aprendizaje por refuerzo & Árboles en \citet{hancock2021}, red densa en \citet{alotibi2023}, transformers en \citet{kummerow2024} & RQ2\\
+V5 & Los resultados no se evalúan como evidencia forense (custodia, explicabilidad, reproducibilidad) & \citet{dunsin2024}; explicación en \citet{kummerow2024} & RQ5\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Objetivo y preguntas de investigación}
+
+Esta revisión tuvo como objetivo analizar de forma sistemática la aplicación de la IA a la detección de ataques de fuerza bruta en la evidencia digital de servicios de autenticación en red, con atención a su valor forense, entre 2021 y 2026. La pregunta principal fue: ¿cómo se aplica la IA a la detección de ataques de fuerza bruta en la evidencia digital de servicios de autenticación en red y qué valor forense tienen sus resultados? Los vacíos de la Tabla~\ref{tab:vacios} se tradujeron en las preguntas de la sección~\ref{sec:metodologia}. El artículo continúa con la metodología, los resultados por pregunta, la discusión y las conclusiones, en las secciones~\ref{sec:metodologia} a~\ref{sec:conclusiones}.
+
+% ============================================================================
+\section{Metodología}\label{sec:metodologia}
+
+El estudio se realizó como una revisión sistemática de literatura (RSL) según la guía de \citet{kitchenham2007}, con el informe de la selección conforme a PRISMA 2020 \citep{page2021} y el de la búsqueda conforme a PRISMA-S \citep{rethlefsen2021}. Como estudio secundario, combina un resumen cuantitativo de la evidencia extraída con una interpretación narrativa entre estudios.
+
+\subsection{Diseño del estudio}
+
+El diseño se estructuró con el marco PICOC de la Tabla~\ref{tab:picoc}, que delimita la población, la intervención, la comparación, el resultado y el contexto. El protocolo se fijó el 5 de noviembre de 2026 y se depositará en Zenodo junto con las cadenas de búsqueda y los datos. \pendiente{DOI de Zenodo del protocolo.}
+
+\begin{table}[htbp]
+\centering
+\caption{Marco PICOC de la revisión.}\label{tab:picoc}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{2.3cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Componente PICOC & Término condensado & Descripción operativa\\
+\midrule
+Población (P) & Evidencia digital de servicios de autenticación en red & Tráfico, flujos, paquetes y bitácoras de SSH, FTP, HTTP/HTTPS y MQTT sometidos a fuerza bruta, diccionario, \textit{password spraying} o \textit{credential stuffing}\\
+Intervención (I) & Inteligencia artificial & Modelos de aprendizaje automático, profundo, no supervisado, de ensamble, de lógica difusa, de refuerzo y de transformers que detectan ataques de fuerza bruta\\
+Comparación (C) & Controles sin IA & Umbrales de intentos fallidos, limitación de tasa, firmas (Snort, Suricata), listas negras y reglas sobre bitácoras (Fail2Ban)\\
+Resultado (O) & Desempeño y valor forense & Precisión, recall, F1, exactitud, falsos positivos, AUC y tiempo de detección sobre la clase de fuerza bruta, y trazabilidad de la evidencia\\
+Contexto (C) & Contexto & Estudios empíricos de 2021 a 2026 sobre evidencia digital forense, con datasets públicos o datos reales, en entornos empresariales, de nube o IoT\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+De la Tabla~\ref{tab:picoc} y de los vacíos V1 a V5 de la Tabla~\ref{tab:vacios} se derivaron cinco preguntas de investigación (RQ), cada una orientada a una necesidad concreta.
+\begin{itemize}
+  \item \textbf{RQ1.} ¿Qué servicios de autenticación, variantes de ataque de adivinación de credenciales y entornos cubre la evidencia sobre detección con IA?
+  \item \textbf{RQ2.} ¿Qué familias de modelos de IA se han aplicado, incluidos los de lógica difusa y de aprendizaje por refuerzo, y cómo se caracterizan?
+  \item \textbf{RQ3.} ¿Qué evidencia digital (tipos y estructura de los datos) y qué datasets se usan para entrenar y evaluar los modelos?
+  \item \textbf{RQ4.} ¿Qué desempeño se reporta sobre la clase de fuerza bruta y cómo se compara con los controles sin IA?
+  \item \textbf{RQ5.} ¿Qué limitaciones y amenazas a la validez presentan los estudios y qué trazabilidad forense de la evidencia reportan?
+\end{itemize}
+Los criterios para seleccionar modelos en respuesta a incidentes y análisis forense (DFIR) no se plantean como pregunta, ya que resultan de la síntesis y se presentan en la discusión.
+
+\paragraph{Estrategia de búsqueda}
+La búsqueda se ejecutó en Scopus, Web of Science (Core Collection), IEEE Xplore y ACM Digital Library, que indexan la producción de ingeniería, computación y seguridad informática donde se publica la detección de intrusiones. Se restringió a artículos de revista y ponencias arbitradas en inglés o español de 2021 a 2026. La cadena se construyó a partir de los componentes P, I y O de la Tabla~\ref{tab:picoc}. La Tabla~\ref{tab:terminos} reúne las variantes terminológicas en inglés de cada concepto, indica en la primera columna el componente PICOC al que pertenece y recoge el criterio con el que se incorporó cada una.
+
+\begin{table}[htbp]
+\centering
+\caption{Variantes terminológicas por componente PICOC.}\label{tab:terminos}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.8cm}@{}}
+\toprule
+Concepto & Variantes (inglés) & Criterio\\
+\midrule
+Población: ataque & brute force, bruteforce, dictionary attack, password spraying, credential stuffing, password guessing, guessing attack, password attack, login attack, login attempt, failed login, Patator & Sinónimos de la adivinación de credenciales y herramienta de referencia\\
+Población: servicio & SSH, secure shell, FTP, file transfer protocol, HTTP, HTTPS, web application, MQTT, Telnet, RDP & Protocolos de la población y servicios equivalentes\\
+Población: entorno & IoT, Internet of Things, IIoT & Entornos de despliegue\\
+Población: evidencia digital & network traffic, network flow, pcap, honeypot, log analysis, authentication log, access log, audit log, event log, forensic, digital evidence, incident response & Tipos de evidencia y vocabulario forense\\
+Intervención: IA general & artificial intelligence, machine learning, deep learning, neural network, supervised, unsupervised y ensemble learning & Conceptos y paradigmas\\
+Intervención: algoritmos & random forest, SVM, XGBoost, gradient boosting, decision tree, logistic regression, naive Bayes, k-nearest neighbor, isolation forest, LSTM, GRU, CNN, MLP, autoencoder, graph neural network, transformer, large language model & Modelos citados en los antecedentes\\
+Intervención: difusa y refuerzo & fuzzy logic, fuzzy inference, neuro-fuzzy, ANFIS, reinforcement learning, Q-learning & Familias señaladas por el tutor (V4)\\
+Resultado: tarea & detect, classif, identif & Tarea de detección o clasificación\\
+Comparación: control sin IA & rule-based, signature-based, threshold-based, Snort, Suricata, Fail2Ban, traditional, conventional, baseline & Cadena complementaria\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Con las variantes de la Tabla~\ref{tab:terminos} se formaron cuatro bloques. Dentro de cada bloque los sinónimos se unieron con OR, y entre bloques se usó AND para que cada registro tratara a la vez el ataque, el servicio o la evidencia, la técnica de IA y la tarea de detección. El bloque B reúne servicio, entorno y evidencia digital con OR, porque exigir la evidencia forense como bloque adicional reducía los resultados de 271 a 42 en las pruebas. El componente de comparación no se incorporó a la cadena principal, ya que exigirlo dejaba 168 de los 344 registros estimados y los estudios sin línea base quedarían fuera. Se aplicó en cambio a una cadena complementaria para etiquetar los registros con control tradicional. La Tabla~\ref{tab:bloques} presenta los bloques y la Tabla~\ref{tab:pasos} el efecto de integrarlos de forma progresiva.
+
+\begin{table}[htbp]
+\centering
+\caption{Bloques de la cadena de búsqueda (sintaxis de Scopus).}\label{tab:bloques}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{1.6cm}>{\ttfamily\raggedright\arraybackslash}X@{}}
+\toprule
+Bloque & Componente & Términos unidos con OR\\
+\midrule
+A & P, ataque & "brute forc*" OR bruteforc* OR "dictionary attack*" OR "password spray*" OR "credential stuffing" OR "password guess*" OR "guessing attack*" OR "password attack*" OR "login attack*" OR "login attempt*" OR "failed login*" OR Patator\\
+B & P, servicio y evidencia & SSH OR "secure shell" OR FTP OR "file transfer protocol" OR HTTP* OR "web application*" OR MQTT OR Telnet OR RDP OR IoT OR "Internet of Things" OR IIoT OR "network traffic" OR "network flow*" OR pcap OR honeypot* OR "log analysis" OR "authentication log*" OR "access log*" OR "audit log*" OR "event log*" OR forensic* OR "digital evidence" OR "incident response"\\
+I & I, IA & "artificial intelligence" OR "machine learning" OR "deep learning" OR "neural network*" OR "supervised learning" OR "unsupervised learning" OR "ensemble learning" OR "random forest" OR "support vector machine*" OR SVM OR XGBoost OR "gradient boosting" OR "decision tree*" OR "logistic regression" OR "naive bayes" OR "k-nearest neighbo*" OR KNN OR "isolation forest" OR LSTM OR GRU OR CNN OR MLP OR "multilayer perceptron" OR autoencoder* OR "graph neural network*" OR transformer* OR "large language model*" OR "reinforcement learning" OR "Q-learning" OR "fuzzy logic" OR "fuzzy inference" OR "neuro-fuzzy" OR ANFIS\\
+O & O, tarea & detect* OR classif* OR identif*\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Integración progresiva de los bloques. Los conteos son una estimación en OpenAlex (título y resumen, artículos de 2021 a 2026) y no equivalen a los de las cuatro bases.}\label{tab:pasos}
+\footnotesize
+\begin{tabular}{@{}llr@{}}
+\toprule
+Paso & Bloques combinados & Registros estimados\\
+\midrule
+1 & A & 6364\\
+2 & A AND B & 1180\\
+3 & A AND B AND I & 471\\
+4 & A AND B AND I AND O (cadena final) & 344\\
+Comp. & Cadena final AND control sin IA & 168\\
+Ref. & Cadena inicial del protocolo & 271\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+En la Tabla~\ref{tab:pasos}, el bloque de servicio y evidencia es el que más acota (de 6364 a 1180 registros), y la cadena final recupera 344 registros frente a los 271 de la cadena inicial del protocolo, un 27\,\% más. La cadena completa en la sintaxis de Scopus se presenta en la Tabla~\ref{tab:cadena}.
+
+\begin{table}[htbp]
+\centering
+\caption{Cadena final de búsqueda (sintaxis de Scopus).}\label{tab:cadena}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}X@{}}
+\toprule
+\ttfamily\tiny TITLE-ABS-KEY(("brute forc*" OR bruteforc* OR "dictionary attack*" OR "password spray*" OR "credential stuffing" OR "password guess*" OR "guessing attack*" OR "password attack*" OR "login attack*" OR "login attempt*" OR "failed login*" OR Patator) AND (SSH OR "secure shell" OR FTP OR "file transfer protocol" OR HTTP* OR "web application*" OR MQTT OR Telnet OR RDP OR IoT OR "Internet of Things" OR IIoT OR "network traffic" OR "network flow*" OR pcap OR honeypot* OR "log analysis" OR "authentication log*" OR "access log*" OR "audit log*" OR "event log*" OR forensic* OR "digital evidence" OR "incident response") AND ("artificial intelligence" OR "machine learning" OR "deep learning" OR "neural network*" OR "supervised learning" OR "unsupervised learning" OR "ensemble learning" OR "random forest" OR "support vector machine*" OR SVM OR XGBoost OR "gradient boosting" OR "decision tree*" OR "logistic regression" OR "naive bayes" OR "k-nearest neighbo*" OR KNN OR "isolation forest" OR LSTM OR GRU OR CNN OR MLP OR "multilayer perceptron" OR autoencoder* OR "graph neural network*" OR transformer* OR "large language model*" OR "reinforcement learning" OR "Q-learning" OR "fuzzy logic" OR "fuzzy inference" OR "neuro-fuzzy" OR ANFIS) AND (detect* OR classif* OR identif*))\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La cadena se adaptó a cada base. En Web of Science se usó el campo TS con la misma sintaxis. En IEEE Xplore (Command Search, All Metadata) y en ACM Digital Library (Abstract) se escribieron las formas en singular y plural de cada término, porque las interfaces no admiten el comodín dentro de una frase. La evaluación de la estrategia se hizo con el corpus recuperado por la cadena inicial y con OpenAlex. Respecto a la cadena inicial del protocolo se añadieron \textit{login attack}, \textit{failed login}, \textit{guessing attack} y \textit{password attack}, los servicios Telnet y RDP, los entornos \textit{Internet of Things} e IIoT, los términos de evidencia y forenses, los algoritmos adicionales de ML y la lógica difusa y el refuerzo; se retiraron \textit{authentication attack} y \textit{web login}, y la tarea de detección se amplió con \textit{identif*}. La evaluación local sobre el corpus recuperó el 95,5\,\% de los estudios incluidos, y no fue posible reproducir 439 de los registros de IEEE porque su motor indexa más campos que los disponibles en la exportación. Las lógicas difusa y de refuerzo no aportaron registros nuevos en OpenAlex y se conservaron para cubrir el componente I y la pregunta RQ2. \pendiente{ejecutar la cadena final en las cuatro bases, registrar los conteos por base y cribar solo los registros nuevos respecto a los 1121 de la cadena inicial.}
+
+\paragraph{Selección de artículos}
+La selección siguió la secuencia de PRISMA 2020 de identificación, cribado, recuperación del texto completo, evaluación de la elegibilidad e inclusión final \citep{page2021}. Los duplicados se identificaron por DOI y por título normalizado y la revisora los verificó uno a uno. Los criterios de inclusión y exclusión aplicados en el cribado y en la elegibilidad se definen en la Tabla~\ref{tab:criterios}.
+
+\begin{table}[htbp]
+\centering
+\caption{Criterios de inclusión y exclusión aplicados en las fases de cribado y elegibilidad, alineados con el marco PICOC.}\label{tab:criterios}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+Código & Criterio & Fase\\
+\midrule
+I1 & Publicado entre 2021 y 2026 & Cribado\\
+I2 & Artículo de revista o ponencia arbitrada, en inglés o español & Cribado\\
+I3 & Detecta o clasifica ataques de adivinación de credenciales; en un IDS general, la fuerza bruta debe ser una clase propia con resultados desagregados & Cribado y texto completo\\
+I4 & Aborda SSH, FTP, HTTP/HTTPS, MQTT o un servicio de autenticación equivalente & Cribado y texto completo\\
+I5 & Aplica al menos un modelo de IA (aprendizaje automático, profundo, difuso o de refuerzo) a la evidencia digital de tráfico de red o de bitácoras de autenticación & Cribado y texto completo\\
+I6 & Evalúa con datos públicos o tráfico real y reporta al menos una métrica de desempeño & Texto completo\\
+E1-E4 & Fuera del periodo, otro idioma, literatura gris o preprint, o registro duplicado & Cribado\\
+E5 & Sin acceso al texto completo tras intentarlo por la biblioteca institucional o los autores & Texto completo\\
+E6 & Detección solo por reglas, umbrales, firmas o listas negras, sin modelo de aprendizaje & Cribado y texto completo\\
+E7 & Amenaza distinta sin resultados diferenciados para la fuerza bruta, o sin protocolo aplicable & Texto completo\\
+E8 & Estudio no primario o propuesta sin evaluación ni métricas & Texto completo\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El criterio más exigente de la Tabla~\ref{tab:criterios} fue el par I3/E7. Un estudio de IDS general solo se incluyó si informaba un resultado para la clase de fuerza bruta, en una tabla o matriz por clase o en un experimento en el que la fuerza bruta era el único ataque, y las métricas globales del IDS no se aceptaron como evidencia.
+
+El cribado por título y resumen de los 816 registros únicos se organizó con dos herramientas. Claude Sonnet 5.5 (Anthropic), con nivel de razonamiento medio, se empleó como herramienta de control: para cada registro presentaba el título y el resumen junto con los criterios de la Tabla~\ref{tab:criterios} que le correspondían y proponía una decisión con su justificación, de modo que la autora leía el título y el resumen, contrastaba la propuesta con los criterios y decidía la inclusión o la exclusión. Rayyan se usó para verificar esas decisiones de inclusión y exclusión. \pendiente{indicar cuántos de los 816 registros se cargaron y verificaron en Rayyan.} El criterio aplicado, el revisor y la fecha de cada decisión quedaron en el libro de control. Como el protocolo no preveía herramientas de apoyo en esta etapa, su uso se declara conforme a PRISMA 2020 \citep{page2021} y se reporta como desviación del protocolo.
+
+La recuperación de los textos completos combinó la localización de versiones de acceso abierto con la API de OpenAlex y la búsqueda manual en las suscripciones de la biblioteca de la Pontificia Universidad Católica del Ecuador, y no incluyó el contacto con los autores. La elegibilidad se evaluó sobre los textos recuperados con el registro de la página que respalda cada decisión, y se asignó un único motivo de exclusión por estudio. Los informes que no se pudieron recuperar se evaluaron con su título y su resumen. Se incluyeron cuando el resumen permitía verificar I3, por tratarse de un estudio centrado en la fuerza bruta o por informar un resultado explícito de su clase, e I6, por reportar alguna métrica; los que no lo permitían se excluyeron por E5. Esta evaluación por resumen es una desviación del protocolo y se trató en el análisis de sensibilidad (sección~\ref{sec:calidadres}).
+
+El protocolo previó la doble revisión ciega de una submuestra aleatoria del 20\,\% de cada etapa (mínimo 10 estudios) por el segundo autor, con un coeficiente Kappa de \citet{cohen1960} mínimo de 0,60, valor que \citet{landis1977} sitúan en el límite del acuerdo sustancial. Las submuestras quedaron fijadas en 164 registros del cribado, 25 de la evaluación a texto completo y 27 de la evaluación de calidad. \pendiente{informar los valores de Kappa por etapa tras la revisión del segundo autor.}
+
+\subsection{Evaluación de la calidad}
+
+La evaluación de la calidad se basó en la lista de \citet{kitchenham2007} para estudios cuantitativos, que recomienda seleccionar los ítems según las preguntas de la revisión. De sus 30 ítems se conservaron 10 que aportan evidencia sobre la validez de los estudios de detección con aprendizaje automático, y los 20 restantes se descartaron con su motivo, por referirse a participantes humanos, pruebas estadísticas inferenciales o escalas de puntuación que este corpus no contiene. Los ítems retenidos fueron objetivos claros (QA01), modelo descrito (QA04), métricas definidas (QA06), métricas adecuadas al desbalance de clases (QA07), datos descritos (QA09), validación descrita (QA13), control de la fuga de datos y de otros factores de confusión (QA18), presentación de hallazgos negativos (QA23), comparación con trabajos previos (QA27) y discusión de limitaciones (QA30).
+
+Cada ítem se codificó como Sí, Parcial, No o No claro, y la categoría No claro se usó cuando el texto disponible no permitía decidir. Cada respuesta se registró con la página que la respalda en el formato p.X. El puntaje de cada estudio se calculó con la ponderación Sí~=~1, Parcial~=~0,5, No~=~0 y No claro~=~0.
+\begin{equation}
+\text{Puntaje}\,(\%) = \frac{n_{\text{Sí}} + 0{,}5\,n_{\text{Parcial}}}{10} \times 100
+\end{equation}
+Con este porcentaje se definieron tres bandas, Alta (puntaje $\geq$ 80), Media (60 $\leq$ puntaje $<$ 80) y Baja (puntaje $<$ 60). La calidad no actuó como criterio de exclusión. Se usó para interpretar la heterogeneidad y para el análisis de sensibilidad, que contrasta el conjunto principal (texto completo de calidad Alta o Media) con el conjunto total de estudios incluidos.
+
+\subsection{Extracción de datos}
+
+La extracción se especificó antes de comenzar, como recomienda \citet{kitchenham2007}, en un diccionario de datos que vincula cada campo con una pregunta de investigación. Los campos categóricos se codificaron con un catálogo controlado. Un valor que no cabía en el catálogo se conservó como Other:<texto>, el código NR se reservó para la información no reportada y NA para los campos que no aplicaban. Cada valor analítico se registró con su evidencia de página, y la vista conceptual de la matriz se organiza por bloques en la Tabla~\ref{tab:matriz}.
+
+\begin{table}[htbp]
+\centering
+\caption{Matriz conceptual de extracción alineada con la pregunta principal y con RQ1-RQ5.}\label{tab:matriz}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.1cm}@{}}
+\toprule
+Bloque & Campos representativos & Propósito analítico & Pregunta\\
+\midrule
+Metadatos & Article\_ID, Titulo, Anio, Fuente, DOI & Identificar el contexto bibliográfico y la traza a la fuente primaria & Transversal\\
+Población & Protocolo, Tipo\_ataque, Contexto\_aplicacion & Determinar qué servicios, variantes del ataque y entornos se estudian & RQ1\\
+Intervención & Intervencion\_tecnica, Intervencion\_detalle & Caracterizar la familia de técnica y el modelo con su configuración & RQ2\\
+Datos y evidencia & Datos\_origen, Datos\_nombre\_tamano, Datos\_anio, Fuente\_evidencia, Preservacion\_forense & Describir los datos de evaluación y su valor como evidencia forense & RQ3\\
+Resultados & Linea\_base\_tipo, Metricas, Valores\_resultado, Linea\_base\_resultado, Resultado\_principal & Comparar el desempeño sobre la clase de fuerza bruta y frente a los controles sin IA & RQ4\\
+Validez & Esquema\_validacion, Tratamiento\_desbalance, Reproducibilidad, Limitacion & Identificar las amenazas a la validez de los resultados & RQ5\\
+Hallazgos y trazabilidad & Aporte, Vacio, Tipo\_vacio, Evidencia\_paginas, Banda\_calidad, Conjunto\_sensibilidad & Vincular los hallazgos con la evidencia de página y con la calidad & RQ5\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Los bloques de la Tabla~\ref{tab:matriz} reparten los campos entre las cinco preguntas y un bloque transversal de metadatos, de forma que cada pregunta cuenta con al menos dos campos y cada campo responde a una pregunta. La matriz se completó para los 134 estudios incluidos. En los evaluados por resumen, la evidencia de página se sustituyó por la etiqueta «Resumen». El libro de control con el protocolo, las cadenas, las decisiones, la calidad y la extracción se depositará en un repositorio abierto. \pendiente{DOI de Zenodo.}
+
+\subsubsection{Análisis y síntesis de datos}
+
+El análisis y la síntesis se organizaron en las cinco fases de la Figura~\ref{fig:fases}, siguiendo a \citet{kitchenham2007}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\scriptsize, fase/.style={draw, rounded corners, align=center, text width=2.25cm, minimum height=1.3cm, fill=blue!5}, flecha/.style={-{Stealth[length=2mm]}, thick}]
+\node[fase] (f1) {Preparación analítica\\(normalización de categorías)};
+\node[fase, right=0.35cm of f1] (f2) {Evidencia cuantitativa\\(k/n/\%)};
+\node[fase, right=0.35cm of f2] (f3) {Patrones\\(co-ocurrencias)};
+\node[fase, right=0.35cm of f3] (f4) {Perfiles de configuración};
+\node[fase, right=0.35cm of f4] (f5) {Integración y redacción de la síntesis};
+\foreach \ini/\fin in {f1/f2,f2/f3,f3/f4,f4/f5} \draw[flecha] (\ini) -- (\fin);
+\end{tikzpicture}
+\caption{Fases del análisis y la síntesis de datos. Elaboración propia.}\label{fig:fases}
+\end{figure}
+
+La preparación analítica de la Figura~\ref{fig:fases} revisó la coherencia entre identificadores, campos y evidencia, y normalizó los valores equivalentes de las columnas categóricas y multivalor. La fase de evidencia cuantitativa calculó frecuencias absolutas y relativas (k/n/\%) por pregunta, para el conjunto total ($n$~=~134) y para el principal ($n$~=~73). El análisis de patrones construyó tablas cruzadas y matrices de co-ocurrencia para estudiar cómo se combinan las decisiones dentro de cada estudio, y los perfiles de configuración consolidaron esas combinaciones. La integración llevó los hallazgos a una síntesis narrativa vinculada a la evidencia de página. Para las medianas de desempeño se tomó el valor más bajo que cada estudio informó para la clase de fuerza bruta, con el fin de no sobrestimarlo.
+
+El procesamiento se realizó con Python 3.12.10, openpyxl 3.1.5 para el libro de control y pypdf 7.0.1 para extraer el texto de los PDF. La API de OpenAlex, un catálogo bibliográfico abierto y gratuito, se usó para localizar versiones de acceso abierto de los textos completos y para estimar el efecto de cada bloque de la cadena, y no fue fuente de estudios incluidos. Claude Sonnet 5.5 (Anthropic), con nivel de razonamiento medio, se empleó además para localizar los fragmentos con resultados en los textos completos y para aplicar las reglas operativas que ubican la evidencia de calidad y de extracción en cada estudio. Las decisiones y los valores quedaron registrados con la revisora, la fecha y la página de evidencia, y la autora asume la responsabilidad del contenido. \pendiente{la verificación humana de la extracción (columna Verificado\_por) y la revisión del tutor están pendientes.}
+
+% ============================================================================
+\section{Resultados}\label{sec:resultados}
+
+Esta sección comienza con el perfil del corpus y continúa con los hallazgos ordenados por pregunta de investigación, la síntesis del desempeño y el análisis de la calidad y de la sensibilidad.
+
+\subsection{Perfil del corpus y alcance de la evidencia}
+
+La búsqueda se ejecutó con la cadena inicial del protocolo, y la Tabla~\ref{tab:ejecucion} registra su ejecución por base de datos.
+
+\begin{table}[htbp]
+\centering
+\caption{Ejecución de la cadena inicial del protocolo por base de datos.}\label{tab:ejecucion}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xlr@{}}
+\toprule
+Base & Campo de búsqueda & Filtros & Fecha & Registros\\
+\midrule
+Scopus & TITLE-ABS-KEY & 2021-2026; artículo y ponencia; inglés y español & 2026-11-09 & 339\\
+Web of Science & TS (título, resumen y palabras clave) & 2021-2026; artículo y ponencia & 2026-11-10 & 160\\
+IEEE Xplore & All Metadata (Command Search) & 2021-2026; revistas y congresos & 2026-11-05 & 618\\
+ACM Digital Library & Abstract & 2021-2026; artículo de investigación y ponencia & 2026-11-05 & 4\\
+\midrule
+Total & & & & 1121\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+En la Tabla~\ref{tab:ejecucion}, IEEE Xplore aportó el 55\,\% de los registros (618). En ACM Digital Library la interfaz solo admitió el campo de resumen, una desviación respecto al resto de bases registrada en el protocolo. Para comprobar la sensibilidad se definieron siete estudios de control que la cadena debía recuperar (C1-C7), con cobertura de SSH, FTP, HTTPS y MQTT \citep{alotibi2023,hajjouz2024,hancock2021,kummerow2024,luxemburk2021,alolaqi2025,otoom2023}, y un octavo control, C8 \citep{park2021}, basado en reglas, que debía quedar fuera por no usar IA. Las cuatro búsquedas recuperaron C1-C7 y no recuperaron C8. Dos controles originales se sustituyeron porque no estaban indexados en las bases consultadas, y el sustituto de C7 se eligió después de ejecutar la búsqueda. \pendiente{los resultados de esta sección corresponden a la cadena inicial; falta incorporar los de la cadena final.}
+
+La búsqueda recuperó 1121 registros, 339 de Scopus, 160 de Web of Science, 618 de IEEE Xplore y 4 de ACM Digital Library. La eliminación de duplicados retiró 305 registros y dejó 816 para el cribado por título y resumen, que excluyó 515 y envió 301 a la recuperación del texto completo. Se recuperaron 126 textos, de los que 79 se incluyeron y 47 se excluyeron (42 por E7, 3 por E6, 1 por E8 y 1 por no cumplir I5). De los 175 informes no recuperados, 55 cumplieron los criterios con su título y su resumen, entre ellos los controles C4 y C7, y 120 se excluyeron (115 por E5, 1 por E6, 1 por E7 y 3 por no cumplir I5). El flujo completo se representa en la Figura~\ref{fig:prisma}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\scriptsize,
+  caja/.style={draw, rectangle, align=center, text width=#1, minimum height=0.9cm, inner sep=3pt}, caja/.default=5.6cm,
+  flecha/.style={-{Stealth[length=2mm]}, thick}]
+\node[caja] (id) {Registros identificados en bases de datos ($n$~=~1121)\\Scopus ($n$~=~339); Web of Science ($n$~=~160)\\IEEE Xplore ($n$~=~618); ACM Digital Library ($n$~=~4)};
+\node[caja=4.6cm, right=0.8cm of id] (dup) {Registros eliminados antes del cribado por duplicados ($n$~=~305)};
+\node[caja, below=0.55cm of id] (cri) {Registros cribados por título y resumen ($n$~=~816)};
+\node[caja=4.6cm, right=0.8cm of cri] (excta) {Registros excluidos ($n$~=~515)};
+\node[caja, below=0.55cm of cri] (bus) {Informes buscados para recuperación ($n$~=~301)};
+\node[caja=4.6cm, right=0.8cm of bus] (norec) {Informes no recuperados ($n$~=~175), evaluados con título y resumen};
+\node[caja, below=0.55cm of bus] (tc) {Informes evaluados a texto completo ($n$~=~126)};
+\node[caja=4.6cm, below=0.55cm of norec] (exres) {Excluidos por resumen ($n$~=~120)\\E5 ($n$~=~115); E6 ($n$~=~1); E7 ($n$~=~1); I5 ($n$~=~3)};
+\node[caja, below=0.55cm of tc] (extc) {Informes excluidos ($n$~=~47)\\E7 ($n$~=~42); E6 ($n$~=~3); E8 ($n$~=~1); I5 ($n$~=~1)};
+\node[caja, below=0.55cm of extc, fill=blue!6] (inctc) {Estudios con texto completo incluidos ($n$~=~79)};
+\node[caja=4.6cm, below=0.55cm of exres, fill=orange!10] (incres) {Estudios con evidencia de nivel de resumen incluidos ($n$~=~55)};
+\coordinate (medio) at ($(inctc.south)!0.5!(incres.south)$);
+\node[caja=7cm, below=0.7cm of medio, fill=green!8, font=\scriptsize\bfseries] (tot) {Total de estudios incluidos en la síntesis ($n$~=~134)};
+\draw[flecha] (id) -- (dup); \draw[flecha] (id) -- (cri); \draw[flecha] (cri) -- (excta);
+\draw[flecha] (cri) -- (bus); \draw[flecha] (bus) -- (norec); \draw[flecha] (bus) -- (tc);
+\draw[flecha] (norec) -- (exres); \draw[flecha] (tc) -- (extc); \draw[flecha] (extc) -- (inctc);
+\draw[flecha] (exres) -- (incres); \draw[flecha] (inctc.south) -- (tot); \draw[flecha] (incres.south) -- (tot);
+\node[rotate=90, anchor=south, font=\scriptsize\bfseries] at ($(id.west)+(-0.25,0)$) {Identificación};
+\node[rotate=90, anchor=south, font=\scriptsize\bfseries] at ($(bus.west)+(-0.25,0)$) {Cribado};
+\node[rotate=90, anchor=south, font=\scriptsize\bfseries] at ($(inctc.west)+(-0.25,0)$) {Incluidos};
+\end{tikzpicture}
+\caption{Diagrama de flujo PRISMA 2020 de la selección de estudios. Los 55 estudios con evidencia de nivel de resumen se presentan por separado. Elaboración propia.}\label{fig:prisma}
+\end{figure}
+
+En la Figura~\ref{fig:prisma}, la rama de la derecha corresponde a los 175 informes que no estaban en acceso abierto ni en las suscripciones institucionales. Esa rama aportó el 41\,\% de los estudios incluidos (55 de 134), y la mayor parte de las pérdidas correspondió a ponencias de IEEE. La Figura~\ref{fig:perfil} describe el corpus por año, por nivel de evidencia y por banda de calidad.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[t]{0.32\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, width=\linewidth, height=4.2cm, bar width=7pt, ymin=0, ymax=60, symbolic x coords={2021,2022,2023,2024,2025,2026}, xtick=data,
+  xticklabel style={font=\tiny, rotate=45, anchor=east}, yticklabel style={font=\tiny}, nodes near coords, nodes near coords style={font=\tiny}, axis x line*=bottom, axis y line*=left]
+\addplot[fill=blue!60!black, draw=none] coordinates {(2021,7) (2022,9) (2023,9) (2024,17) (2025,42) (2026,50)};
+\end{axis}
+\end{tikzpicture}
+\caption{Estudios por año}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.32\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, width=\linewidth, height=4.2cm, bar width=14pt, ymin=0, ymax=95, symbolic x coords={Texto completo,Resumen}, xtick=data,
+  xticklabel style={font=\tiny}, yticklabel style={font=\tiny}, nodes near coords, nodes near coords style={font=\tiny}, axis x line*=bottom, axis y line*=left, enlarge x limits=0.5]
+\addplot[fill=blue!45, draw=none] coordinates {(Texto completo,79) (Resumen,55)};
+\end{axis}
+\end{tikzpicture}
+\caption{Nivel de evidencia}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.32\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, width=\linewidth, height=4.2cm, bar width=8pt, ymin=0, ymax=65, symbolic x coords={Alta,Media,Baja TC,Baja res.}, xtick=data,
+  xticklabel style={font=\tiny, rotate=45, anchor=east}, yticklabel style={font=\tiny}, nodes near coords, nodes near coords style={font=\tiny}, axis x line*=bottom, axis y line*=left]
+\addplot[fill=green!50!black, draw=none] coordinates {(Alta,39) (Media,34) (Baja TC,6) (Baja res.,55)};
+\end{axis}
+\end{tikzpicture}
+\caption{Bandas de calidad}
+\end{subfigure}
+\caption{Perfil de los 134 estudios incluidos. (a) Distribución anual. (b) Nivel de evidencia. (c) Bandas de calidad, con la banda baja de texto completo (TC) separada de la de resumen. Elaboración propia.}\label{fig:perfil}
+\end{figure}
+
+La distribución anual de la Figura~\ref{fig:perfil}a crece de 7 estudios en 2021 a 50 en 2026, aunque 2026 solo está cubierto hasta noviembre, y el 69\,\% del corpus se publicó en los dos últimos años. En la Figura~\ref{fig:perfil}c, las bandas Alta (39) y Media (34) agrupan los 73 estudios del conjunto principal, mientras que la banda Baja reúne 6 estudios de texto completo y los 55 de resumen. La Figura~\ref{fig:nr} identifica los campos de la matriz con más valores no reportados (NR) en el conjunto principal.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[xbar, width=0.75\textwidth, height=5.6cm, bar width=6pt, xmin=0, xmax=48, axis x line*=bottom, axis y line*=left,
+  ytick=data, yticklabels={Limitación declarada,Tratamiento del desbalance,Protocolo atacado,Año del dataset,Esquema de validación,Origen de los datos,Detalle del modelo}, y dir=reverse,
+  yticklabel style={font=\scriptsize}, xticklabel style={font=\scriptsize}, nodes near coords, nodes near coords style={font=\tiny},
+  xlabel={Estudios con NR (\% del conjunto principal, $n$~=~73)}, xlabel style={font=\scriptsize}]
+\addplot[fill=orange!70!black, draw=none] coordinates {(41.1,0) (38.4,1) (32.9,2) (11.0,3) (9.6,4) (5.5,5) (2.7,6)};
+\end{axis}
+\end{tikzpicture}
+\caption{Campos analíticos con mayor frecuencia de valores no reportados (NR) en la matriz de extracción del conjunto principal. Elaboración propia.}\label{fig:nr}
+\end{figure}
+
+En la Figura~\ref{fig:nr}, la limitación declarada falta en 30 de los 73 estudios del conjunto principal (41,1\,\%), el tratamiento del desbalance en 28 (38,4\,\%) y el protocolo atacado en 24 (32,9\,\%). El protocolo ausente se concentra en los estudios que usan la clase de fuerza bruta por diccionario de CICIoT2023 \citep{neto2023}, cuyo servicio objetivo no se nombra en el texto. Por esta variación de cobertura, las comparaciones que siguen expresan siempre el denominador y distinguen la falta de información de la ausencia del fenómeno.
+
+% ----------------------------------------------------------------------------
+\subsection{Protocolos, ataques y entornos (RQ1)}
+
+Esta subsección informa qué servicios de autenticación, qué variantes del ataque y qué entornos de aplicación aparecen en el corpus. En la Tabla~\ref{tab:rq1}, SSH figura en 70 de los 134 estudios (52,2\,\%) y FTP en 61 (45,5\,\%), mientras que HTTP aparece en 18, MQTT en 12 y HTTPS en 6.
+
+\begin{table}[htbp]
+\centering
+\caption{Protocolos, tipos de ataque y entornos en los estudios incluidos (k/n/\%).}\label{tab:rq1}
+\footnotesize
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Dimensión & Categoría & k (total) & \% ($n$~=~134) & k (principal) & \% ($n$~=~73)\\
+\midrule
+Protocolo & SSH & 70 & 52,2 & 38 & 52,1\\
+ & FTP & 61 & 45,5 & 36 & 49,3\\
+ & HTTP & 18 & 13,4 & 11 & 15,1\\
+ & MQTT & 12 & 9,0 & 8 & 11,0\\
+ & HTTPS & 6 & 4,5 & 4 & 5,5\\
+ & Telnet, SNMP, IEC 60870-5-104 & 1 c/u & 0,7 & 1 c/u & 1,4\\
+ & No reportado & 41 & 30,6 & 24 & 32,9\\
+\midrule
+Tipo de ataque & Fuerza bruta genérica & 134 & 100,0 & 73 & 100,0\\
+ & Diccionario & 11 & 8,2 & 10 & 13,7\\
+ & \textit{Credential stuffing} & 2 & 1,5 & 2 & 2,7\\
+ & \textit{Password spraying} & 1 & 0,7 & 1 & 1,4\\
+ & Enumeración de usuarios & 1 & 0,7 & 0 & 0,0\\
+\midrule
+Entorno & IoT & 68 & 50,7 & 45 & 61,6\\
+ & Empresarial & 39 & 29,1 & 20 & 27,4\\
+ & Laboratorio & 18 & 13,4 & 3 & 4,1\\
+ & Nube & 5 & 3,7 & 3 & 4,1\\
+ & Web & 4 & 3,0 & 2 & 2,7\\
+\bottomrule
+\end{tabular}\\[2pt]
+\begin{minipage}{0.92\textwidth}\raggedright\scriptsize Nota. Un estudio puede abordar varios protocolos y variantes, por lo que las columnas no suman el total.\end{minipage}
+\end{table}
+
+En la Tabla~\ref{tab:rq1}, las variantes distintas de la fuerza bruta genérica son minoritarias. El ataque de diccionario se identificó en 11 estudios, el \textit{credential stuffing} en 2, entre ellos un detector de amenazas sobre interfaces de programación con 96\,\% de precisión y 94\,\% de recall para esa clase \citep{mittal2025}, y el \textit{password spraying} en 1. \citet{agghey2021} trataron la enumeración de usuarios en SSH, la fase previa a la fuerza bruta, y obtuvieron una exactitud del 99,93\,\% con el clasificador KNN. En el entorno predomina IoT (68 estudios), y su peso sube del 50,7\,\% en el total al 61,6\,\% en el conjunto principal. La Figura~\ref{fig:coocurrencia} cruza los protocolos con los cinco datasets más usados.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\scriptsize]
+\def\cw{1.95}\def\ch{0.55}
+\foreach \nom [count=\j] in {CICIDS2017,CSE-CIC-IDS2018,CICIoT2023,NSL-KDD,TON\_IoT}
+  \node[anchor=south, align=center, text width=1.9cm] at ({(\j-0.5)*\cw}, 0.08) {\nom};
+\foreach \prot/\va/\vb/\vc/\vd/\ve [count=\i] in {SSH/39/21/3/6/2, FTP/40/23/2/5/1, HTTP/8/6/1/0/0, HTTPS/2/3/0/1/0, MQTT/0/0/1/1/1, No reportado/0/0/20/1/3} {
+  \node[anchor=east] at (-0.1, {-(\i-0.5)*\ch}) {\prot};
+  \foreach \val [count=\j] in {\va,\vb,\vc,\vd,\ve} {
+    \pgfmathsetmacro{\op}{min(1,\val/40)}
+    \fill[blue!70!black, fill opacity=\op] ({(\j-1)*\cw}, {-\i*\ch}) rectangle ({\j*\cw}, {-(\i-1)*\ch});
+    \draw[gray!40] ({(\j-1)*\cw}, {-\i*\ch}) rectangle ({\j*\cw}, {-(\i-1)*\ch});
+    \ifnum\val>20 \node[white] at ({(\j-0.5)*\cw}, {-(\i-0.5)*\ch}) {\val}; \else \node at ({(\j-0.5)*\cw}, {-(\i-0.5)*\ch}) {\val}; \fi
+  }
+}
+\end{tikzpicture}
+\caption{Co-ocurrencia entre el protocolo atacado y los cinco datasets más usados (número de estudios del conjunto total). Elaboración propia.}\label{fig:coocurrencia}
+\end{figure}
+
+En la Figura~\ref{fig:coocurrencia}, SSH y FTP se concentran en CICIDS2017 (39 y 40 estudios) y en CSE-CIC-IDS2018 (21 y 23), los dos datasets en los que la fuerza bruta corresponde a las clases FTP-Patator y SSH-Patator. En CICIoT2023, 20 de los 23 estudios no nombran el protocolo, y MQTT no aparece en CICIDS2017 ni en CSE-CIC-IDS2018. Como soporte de auditoría, la trazabilidad mínima de la evidencia de esta pregunta se documenta por estudio y campo en la Tabla~\ref{tab:traza1}.
+
+\begin{table}[htbp]
+\centering
+\caption{Trazabilidad mínima de la evidencia de RQ1 por estudio y campo.}\label{tab:traza1}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+Estudio & Campo & Valor resumido & Páginas\\
+\midrule
+\citet{alotibi2023} & Protocolo & FTP y SSH (solo la fuerza bruta FTP y SSH de CSE-CIC-IDS2018) & p.3\\
+\citet{kummerow2024} & Protocolo & FTP y SSH (conjunto de prueba con fuerza bruta de ambos servicios) & p.9-p.11\\
+\citet{agghey2021} & Tipo de ataque & Enumeración de usuarios en SSH & p.4-p.8\\
+\citet{mittal2025} & Tipo de ataque & \textit{Credential stuffing} sobre interfaces de programación & p.3-p.6\\
+\citet{lakshminarayana2026} & Protocolo & MQTT (clase Brute-force de MQTT Spectrum) & p.9; p.16-p.17\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Los cinco estudios de la Tabla~\ref{tab:traza1} cubren los dos protocolos dominantes, dos variantes del ataque y el caso de MQTT. Cada fila remite a las páginas del texto completo en las que se verificó el valor, y el patrón descrito en esta subsección se puede auditar estudio a estudio.
+
+% ----------------------------------------------------------------------------
+\subsection{Técnicas de inteligencia artificial (RQ2)}
+
+Esta subsección examina las familias de técnicas y los modelos aplicados a la detección. La mayoría de los estudios compara varios modelos, por lo que las familias de la Tabla~\ref{tab:rq2} se solapan.
+
+\begin{table}[htbp]
+\centering
+\caption{Familias de técnicas de IA en los estudios incluidos (k/n/\%).}\label{tab:rq2}
+\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Familia & k (total) & \% ($n$~=~134) & k (principal) & \% ($n$~=~73)\\
+\midrule
+Aprendizaje profundo & 97 & 72,4 & 64 & 87,7\\
+Supervisado clásico & 95 & 70,9 & 64 & 87,7\\
+Ensamble & 64 & 47,8 & 50 & 68,5\\
+No supervisado & 46 & 34,3 & 33 & 45,2\\
+Transformer o LLM & 18 & 13,4 & 13 & 17,8\\
+Aprendizaje por refuerzo & 4 & 3,0 & 3 & 4,1\\
+No reportado & 5 & 3,7 & 0 & 0,0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+En la Tabla~\ref{tab:rq2}, el aprendizaje profundo (97 estudios) y los modelos supervisados clásicos (95) aparecen en siete de cada diez estudios del total y en casi nueve de cada diez del conjunto principal, donde los ensambles alcanzan el 68,5\,\%. Los modelos más citados son Random Forest, las redes convolucionales (CNN), las redes LSTM, las máquinas de vectores de soporte (SVM), XGBoost y los árboles de decisión. Los modelos de lenguaje de gran tamaño (LLM) aparecen en estudios de 2025 y 2026. \citet{nandi2025} aplicaron ingeniería de \textit{prompts} a la fuerza bruta FTP y obtuvieron un F1 y una exactitud del 99\,\%, \citet{kalafatidis2025} integraron un LLM en entornos de contenedores con SDN y Kubernetes, y \citet{jamshidi2026} lo situaron en una pasarela IoT de borde. El aprendizaje por refuerzo aparece en 4 estudios (3,0\,\%) y la lógica difusa solo se menciona en el resumen de uno de los estudios incluidos, de modo que ambas familias cuentan con evidencia marginal. La matriz de extracción no tenía una categoría propia para la lógica difusa, y ese dato procede de una búsqueda de términos en los resúmenes. \pendiente{extraer la lógica difusa como categoría propia en una nueva pasada.} La trazabilidad de esta subsección se reúne en la Tabla~\ref{tab:traza2}.
+
+\begin{table}[htbp]
+\centering
+\caption{Trazabilidad mínima de la evidencia de RQ2 por estudio y campo.}\label{tab:traza2}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+Estudio & Campo & Valor resumido & Páginas\\
+\midrule
+\citet{nandi2025} & Técnica & LLM con ingeniería de \textit{prompts}; F1 y exactitud del 99\,\% en fuerza bruta FTP & p.8-p.10\\
+\citet{kummerow2024} & Técnica & Autoencoder basado en transformers, no supervisado & p.9-p.11\\
+\citet{sengan2026} & Técnica & Experto CNN específico para fuerza bruta dentro de un modelo híbrido & p.32-p.33\\
+\citet{liu2026} & Técnica & Autoencoder de una clase por flujo con parche de agregación entidad-tiempo & p.5-p.6\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Las cuatro filas de la Tabla~\ref{tab:traza2} cubren las familias menos frecuentes y con más diferencias de diseño, como los LLM, los transformers no supervisados, los expertos especializados y los autoencoders de una clase, que son las que más cuesta comparar entre estudios.
+
+% ----------------------------------------------------------------------------
+\subsection{Fuentes de evidencia, datasets y trazabilidad forense (RQ3 y RQ5)}
+
+Esta subsección describe con qué datos se evalúan los modelos y si esos datos se tratan como evidencia forense. La Tabla~\ref{tab:rq3} reúne los datasets más usados, el origen de los datos, la fuente de evidencia y el tratamiento forense.
+
+\begin{table}[htbp]
+\centering
+\caption{Datasets, origen de los datos, fuente de evidencia y preservación forense (k/n/\%).}\label{tab:rq3}
+\footnotesize
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Dimensión & Categoría & k (total) & \% ($n$~=~134) & k (principal) & \% ($n$~=~73)\\
+\midrule
+Dataset & CICIDS2017 & 43 & 32,1 & 27 & 37,0\\
+ & CSE-CIC-IDS2018 & 25 & 18,7 & 12 & 16,4\\
+ & CICIoT2023 & 23 & 17,2 & 16 & 21,9\\
+ & NSL-KDD & 7 & 5,2 & 6 & 8,2\\
+ & TON\_IoT & 6 & 4,5 & 5 & 6,8\\
+ & RT-IoT2022 & 5 & 3,7 & 0 & 0,0\\
+ & MQTT-IoT-IDS2020 & 5 & 3,7 & 2 & 2,7\\
+\midrule
+Origen de los datos & Público & 112 & 83,6 & 65 & 89,0\\
+ & Real (honeypot o red troncal) & 8 & 6,0 & 3 & 4,1\\
+ & Propio & 4 & 3,0 & 1 & 1,4\\
+ & Sintético & 2 & 1,5 & 0 & 0,0\\
+ & No reportado & 8 & 6,0 & 4 & 5,5\\
+\midrule
+Fuente de evidencia & Tráfico de red & 129 & 96,3 & 72 & 98,6\\
+ & Bitácoras de autenticación & 3 & 2,2 & 0 & 0,0\\
+ & Híbrida & 2 & 1,5 & 1 & 1,4\\
+\midrule
+Preservación forense & Sí & 4 & 3,0 & 4 & 5,5\\
+ & Parcial & 8 & 6,0 & 8 & 11,0\\
+ & No & 122 & 91,0 & 61 & 83,6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+En la Tabla~\ref{tab:rq3}, CICIDS2017 \citep{sharafaldin2018}, CSE-CIC-IDS2018 y CICIoT2023 \citep{neto2023} reúnen la mayor parte de las evaluaciones, y 61 de los 134 estudios (46\,\%) usan solo datasets publicados en 2018 o antes. Los datos son públicos en 112 estudios y proceden de tráfico real en 8, como la red troncal de \citet{luxemburk2021} o el honeypot de \citet{dara2024}. El tráfico de red es la fuente en 129 estudios. Las bitácoras de autenticación, que son la fuente primaria al investigar un incidente de fuerza bruta, se usan solas en 3 estudios \citep[por ejemplo,][]{dara2024,kristyanto2022} y combinadas con tráfico en 2 \citep[por ejemplo,][]{sengan2026}.
+
+La preservación forense se trató de forma explícita en 4 estudios y parcial en 8. El marco LAFR-IoT vinculó la detección con la preparación forense en dispositivos de borde y acotó la preservación de la evidencia \citep{islam2026}. En los 122 estudios restantes, el término «forense» se refiere a la clasificación del tráfico y no se informa la cadena de custodia, la integridad mediante \textit{hash} ni el registro de las acciones que pide la norma ISO/IEC 27037 \citep{iso27037}. La evidencia de esta subsección se documenta en la Tabla~\ref{tab:traza3}.
+
+\begin{table}[htbp]
+\centering
+\caption{Trazabilidad mínima de la evidencia de RQ3 por estudio y campo.}\label{tab:traza3}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+Estudio & Campo & Valor resumido & Páginas\\
+\midrule
+\citet{islam2026} & Preservación forense & Cota de preservación de la evidencia forense en un marco de preparación forense para IoT & p.8\\
+\citet{kummerow2024} & Dataset & CICIDS2017, entrenamiento solo con tráfico benigno y prueba con fuerza bruta FTP y SSH & p.9-p.10\\
+\citet{firouzi2025} & Dataset & DataSense (IIoT), fuerza bruta SSH y Telnet generada con thc-hydra & p.14\\
+\citet{dara2024} & Fuente de evidencia & Bitácoras de honeypot centradas en la adivinación de contraseñas & Resumen\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La Tabla~\ref{tab:traza3} incluye un estudio con evidencia de nivel de resumen \citep{dara2024}, identificado con esa etiqueta en lugar de una página. Las otras tres filas proceden de textos completos y cubren las dos situaciones del corpus, la del dataset público reutilizado y la del dataset construido con herramientas de ataque conocidas.
+
+% ----------------------------------------------------------------------------
+\subsection{Resultados de desempeño (RQ4)}
+
+Para comparar de forma válida, esta síntesis separa la frecuencia de las métricas, el valor obtenido en la clase de fuerza bruta según el dataset y la comparación con controles sin IA. La frecuencia de las métricas se detalla en la Tabla~\ref{tab:metricas}.
+
+\begin{table}[htbp]
+\centering
+\caption{Métricas reportadas en los estudios incluidos (k/n/\%).}\label{tab:metricas}
+\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Métrica & k (total) & \% ($n$~=~134) & k (principal) & \% ($n$~=~73)\\
+\midrule
+Exactitud & 116 & 86,6 & 72 & 98,6\\
+Recall o tasa de detección & 108 & 80,6 & 73 & 100,0\\
+AUC & 106 & 79,1 & 72 & 98,6\\
+F1 & 101 & 75,4 & 69 & 94,5\\
+Precisión & 96 & 71,6 & 69 & 94,5\\
+Tasa de falsos positivos & 62 & 46,3 & 51 & 69,9\\
+Tiempo de detección & 49 & 36,6 & 45 & 61,6\\
+MCC & 13 & 9,7 & 10 & 13,7\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+En la Tabla~\ref{tab:metricas}, la exactitud es la métrica más frecuente del total (116 estudios), y en el conjunto principal el recall aparece en los 73 estudios. El tiempo de detección se informa en 49 estudios y la tasa de falsos positivos en 62, por debajo de las métricas de clasificación. Los valores obtenidos en la clase de fuerza bruta se agrupan por dataset en la Tabla~\ref{tab:desempeno}.
+
+\begin{table}[htbp]
+\centering
+\caption{Resumen estadístico del desempeño en la clase de fuerza bruta (peor valor informado por estudio).}\label{tab:desempeno}
+\footnotesize
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Agrupación & Métrica & n estudios & Mediana & Mínimo & Máximo\\
+\midrule
+CSE-CIC-IDS2018 & F1, recall, exactitud o precisión & 13 & 0,993 & 0,280 & 1,000\\
+CICIDS2017 & F1, recall, exactitud o precisión & 15 & 0,970 & 0,0004 & 1,000\\
+CICIoT2023 & F1, recall, exactitud o precisión & 12 & 0,744 & 0,085 & 1,000\\
+\midrule
+Corpus total & F1 & 36 & 0,975 & 0,000 & 1,000\\
+ & Recall & 34 & 0,987 & 0,0004 & 1,000\\
+ & Exactitud & 29 & 0,999 & 0,870 & 1,000\\
+Conjunto principal & F1 & 25 & 0,961 & 0,085 & 1,000\\
+ & Recall & 23 & 0,982 & 0,0004 & 1,000\\
+\bottomrule
+\end{tabular}\\[2pt]
+\begin{minipage}{0.92\textwidth}\raggedright\scriptsize Nota. Por dataset se muestran los que tienen tres o más estudios con un valor para la clase de fuerza bruta.\end{minipage}
+\end{table}
+
+La mediana de la Tabla~\ref{tab:desempeno} es de 0,993 en CSE-CIC-IDS2018 y de 0,970 en CICIDS2017, datasets en los que \citet{hancock2021} informaron AUC superiores a 0,99 y \citet{hajjouz2024} una exactitud del 99,99\,\%. En CICIoT2023 la mediana baja a 0,744. En los datasets IoT multiclase la fuerza bruta es una clase minoritaria, y en ellos se registraron un F1 nulo para la fuerza bruta SSH de RT-IoT2022 \citep{tuteja2025}, una tasa de detección del 1,3\,\% \citep{oladipupo2026}, un F1 de 0,085 \citep{islam2026}, un F1 de 0,50 \citep{kgote2025}, un F1 de 0,32 en la adivinación de contraseñas sobre redes Thread \citep{varshani2026} y un F1 de 0,708 frente a valores cercanos a 1 en DDoS y Mirai \citep{alalawi2026}. \citet{seker2026} advirtieron que la exactitud global alta en CICIoT2023 puede ocultar la mala detección de las clases raras. Fuera del entorno IoT, \citet{shwaysh2025} informaron un recall del 28\,\% para la fuerza bruta, y el autoencoder por flujo de \citet{liu2026} obtuvo un recall de 0,0004 en CICIDS2017.
+
+Dos estudios midieron cómo los duplicados inflan los resultados casi perfectos. \citet{solc2026} encontraron que la clase de fuerza bruta FTP de CSE-CIC-IDS2018 contiene 54 flujos distintos repetidos en 193\,360 filas, y que eliminar la marca de tiempo multiplica los duplicados. \citet{eissa2026} aplicaron una partición por grupos, que impide que un mismo ataque aparezca en entrenamiento y en prueba, y SSH-Patator se detectó en el 0,49\,\% de las instancias de ataque (29 de 5897).
+
+La comparación con controles sin IA aparece en 2 de los 134 estudios. \citet{mittal2025} compararon un detector con Isolation Forest y explicaciones SHAP con un cortafuegos de aplicaciones web basado en reglas (ModSecurity) y redujeron en un 93\,\% el tiempo de detección del \textit{credential stuffing}. \citet{khedkar2026} informaron que las reglas de Snort no detectaron FTP-Patator y que las reglas derivadas con aprendizaje automático alcanzaron el 100\,\% de detección en la fuerza bruta. Los 132 estudios restantes compararon modelos de IA entre sí o no informaron comparador.
+
+% ----------------------------------------------------------------------------
+\subsection{Limitaciones de los estudios (RQ5)}
+
+Esta subsección reúne los rasgos de diseño que condicionan la validez de los resultados anteriores. El esquema de validación, el tratamiento del desbalance y la reproducibilidad se cuantifican en la Tabla~\ref{tab:rq5}.
+
+\begin{table}[htbp]
+\centering
+\caption{Validación, tratamiento del desbalance y reproducibilidad (k/n/\%).}\label{tab:rq5}
+\footnotesize
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Dimensión & Categoría & k (total) & \% ($n$~=~134) & k (principal) & \% ($n$~=~73)\\
+\midrule
+Validación & Partición entrenamiento y prueba & 43 & 32,1 & 36 & 49,3\\
+ & Validación cruzada & 26 & 19,4 & 18 & 24,7\\
+ & Conjunto externo o entre datasets & 14 & 10,4 & 10 & 13,7\\
+ & Prueba de campo & 2 & 1,5 & 2 & 2,7\\
+ & No reportado & 49 & 36,6 & 7 & 9,6\\
+\midrule
+Desbalance & SMOTE & 43 & 32,1 & 31 & 42,5\\
+ & Pesos de clase & 9 & 6,7 & 5 & 6,8\\
+ & Otro sobremuestreo o aumento & 8 & 6,0 & 7 & 9,6\\
+ & Submuestreo & 3 & 2,2 & 2 & 2,7\\
+ & No reportado & 71 & 53,0 & 28 & 38,4\\
+\midrule
+Reproducibilidad & Código y datos públicos & 4 & 3,0 & 4 & 5,5\\
+ & Solo datos públicos & 108 & 80,6 & 61 & 83,6\\
+ & Ninguno & 10 & 7,5 & 8 & 11,0\\
+ & No reportado & 12 & 9,0 & 0 & 0,0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+En la Tabla~\ref{tab:rq5}, la partición simple entre entrenamiento y prueba es el esquema más frecuente en el conjunto principal (36 de 73), y la validación con un conjunto externo aparece en 14 estudios del total \citep[por ejemplo,][]{dhooge2023}. El desbalance de clases no se trata o no se informa en 71 estudios, y SMOTE es la técnica más usada cuando sí se trata. Cuatro estudios publican su código \citep{alenezi2026,dhooge2023,heigl2021,islam2026}. La codificación cualitativa de las limitaciones agrupó las amenazas en datasets antiguos o de laboratorio, fuga de datos por duplicados, desbalance de la clase de fuerza bruta, generalización a otros datos y tráfico cifrado, este último evaluado en 3 estudios \citep{faisal2025,kapustin2025,luxemburk2021}.
+
+% ----------------------------------------------------------------------------
+\subsection{Calidad metodológica, heterogeneidad y análisis de sensibilidad}\label{sec:calidadres}
+
+La evaluación de la calidad se informa en tres tablas complementarias. La distribución por bandas y la magnitud de los puntajes se integran en la Tabla~\ref{tab:bandas}.
+
+\begin{table}[htbp]
+\centering
+\caption{Calidad metodológica, distribución y puntajes por banda ($n$~=~134).}\label{tab:bandas}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}lrrrrrr>{\raggedright\arraybackslash}X@{}}
+\toprule
+Banda & k & \% & Media & Mediana & Mín. & Máx. & Lectura operativa\\
+\midrule
+Alta (texto completo) & 39 & 29,1 & 86,92 & 85,00 & 80,00 & 100,00 & Núcleo con validación y métricas descritas\\
+Media (texto completo) & 34 & 25,4 & 67,94 & 70,00 & 60,00 & 75,00 & Utilizable para la síntesis, con más heterogeneidad\\
+Baja (texto completo) & 6 & 4,5 & 50,00 & 52,50 & 40,00 & 55,00 & Casos con mayor riesgo metodológico\\
+Baja (resumen) & 55 & 41,0 & 29,73 & 30,00 & 15,00 & 45,00 & Ítems no verificables en un resumen\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+En la Tabla~\ref{tab:bandas}, 73 de los 134 estudios están en las bandas Alta y Media, y sus rangos no se solapan (80-100 frente a 60-75). La banda Baja reúne 6 estudios de texto completo y los 55 evaluados por resumen, cuyo puntaje máximo es 45 porque los ítems de validación, métricas y limitaciones no se pueden comprobar sin el texto. Los ítems con más incumplimientos entre los 79 estudios de texto completo fueron la comparación con trabajos previos (QA27, 35 «No»), la discusión de limitaciones (QA30, 27 «No» y 11 «Parcial»), los hallazgos negativos (QA23, 24 «No») y el control de la fuga de datos (QA18, 15 «No» y 20 «Parcial»). Los casos representativos y su conjunto de sensibilidad se documentan en la Tabla~\ref{tab:trazacal}.
+
+\begin{table}[htbp]
+\centering
+\caption{Calidad metodológica, trazabilidad mínima y conjunto de sensibilidad.}\label{tab:trazacal}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}llrl>{\raggedright\arraybackslash}X@{}}
+\toprule
+Estudio & Banda & Puntaje (\%) & Conjunto & Observación\\
+\midrule
+\citet{liu2026} & Alta & 90,00 & Principal & Caso de puntaje alto con validación, control de la fuga y hallazgos negativos descritos\\
+\citet{kummerow2024} & Media & 60,00 & Principal & Control C6, en el límite inferior del conjunto principal\\
+\citet{agghey2021} & Baja & 45,00 & Solo total & Texto completo sin control de la fuga de datos ni comparación con trabajos previos\\
+\citet{hancock2021} & Baja (resumen) & 25,00 & Solo total & Control C7, incluido con evidencia de nivel de resumen\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+En la Tabla~\ref{tab:trazacal}, incluso un estudio de control (C7) queda fuera del conjunto principal cuando solo se dispone de su resumen, y otro control (C6) entra en ese conjunto con el puntaje mínimo de la banda Media. El análisis de sensibilidad de la Tabla~\ref{tab:sensibilidad} contrasta los indicadores principales en los dos conjuntos.
+
+\begin{table}[htbp]
+\centering
+\caption{Análisis de sensibilidad, indicadores del conjunto principal frente al total.}\label{tab:sensibilidad}
+\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Indicador & Principal ($n$~=~73) & Total ($n$~=~134)\\
+\midrule
+Estudios con SSH (\%) & 52,1 & 52,2\\
+Estudios con FTP (\%) & 49,3 & 45,5\\
+Estudios en entorno IoT (\%) & 61,6 & 50,7\\
+Estudios con aprendizaje profundo (\%) & 87,7 & 72,4\\
+Estudios con CICIDS2017 (\%) & 37,0 & 32,1\\
+Mediana del F1 de la clase de fuerza bruta & 0,961 & 0,975\\
+Mediana del recall de la clase de fuerza bruta & 0,982 & 0,987\\
+Validación con conjunto externo (\%) & 13,7 & 10,4\\
+Trazabilidad forense explícita o parcial (\%) & 16,4 & 9,0\\
+Código publicado (\%) & 5,5 & 3,0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+En la Tabla~\ref{tab:sensibilidad}, la proporción de SSH coincide en los dos conjuntos (52,1 y 52,2\,\%) y las medianas del F1 y del recall difieren en menos de 0,015. Las mayores diferencias aparecen en los indicadores de reporte, como el aprendizaje profundo (87,7 frente a 72,4\,\%) o la trazabilidad forense (16,4 frente a 9,0\,\%), porque el conjunto principal solo contiene textos completos en los que esos rasgos se pueden verificar. Los patrones descritos en las subsecciones anteriores se mantienen al excluir los estudios de calidad baja y los evaluados por resumen.
+
+% ============================================================================
+\section{Discusión}\label{sec:discusion}
+
+Los estudios revisados se concentran en SSH y FTP, en modelos de aprendizaje profundo y supervisado clásico y en tres datasets públicos, y 73 de los 134 alcanzan una calidad alta o media. La comparación entre estudios sigue limitada por la diversidad de datasets, métricas y esquemas de validación, en línea con lo que \citet{engelen2021} describieron para CICIDS2017 y con la visión general de los IDS de \citet{abdulganiyu2023}. La discusión se centra en los patrones del corpus y en sus implicaciones para la comparabilidad, la transferencia y el uso forense.
+
+\subsection{Desempeño condicionado por el dataset y por la fuga de datos}
+
+El hallazgo más consistente de la revisión es la distancia entre el desempeño en los datasets del Canadian Institute for Cybersecurity, con medianas de 0,993 y 0,970, y el desempeño en CICIoT2023, con una mediana de 0,744. \citet{engelen2021} reconstruyeron o reetiquetaron más del 20\,\% de las trazas de CICIDS2017 por problemas de generación del tráfico, construcción de flujos y etiquetado, y \citet{solc2026} encontraron 54 flujos distintos detrás de 193\,360 filas de la clase de fuerza bruta FTP de CSE-CIC-IDS2018. Con esa repetición, un modelo puede memorizar flujos en lugar de aprender el patrón del ataque, y la caída al 0,49\,\% de detección de SSH-Patator con una partición por grupos \citep{eissa2026} es coherente con esa explicación. En el corpus, solo 14 estudios validaron con un conjunto externo y 15 de los 79 de texto completo no informaron ningún control de la fuga de datos (QA18). Los valores superiores al 99\,\% sobre estos datasets describen el límite superior alcanzable en condiciones de laboratorio, y la generalización a otra red sigue sin evidencia suficiente.
+
+\subsection{Clase minoritaria oculta por las métricas globales}
+
+En los datasets IoT multiclase la fuerza bruta es una clase minoritaria. \citet{alalawi2026} señaló que los clasificadores IoT suelen informar exactitudes superiores al 99\,\% mientras fallan en las categorías minoritarias, y obtuvo un F1 de 0,708 para la fuerza bruta con XGBoost. \citet{seker2026} elevaron el recall de la clase de 0,24 a 0,56 frente a Random Forest, y \citet{tuteja2025} informaron un F1 nulo con una exactitud global del 97\,\%. La exactitud se informa en 116 de los 134 estudios y el tratamiento del desbalance falta en 71, y en una parte del corpus se publica la métrica que menos refleja la detección de una clase minoritaria. El hallazgo amplía la revisión de \citet{hamza2024}, centrada en SSH y FTP, porque el problema aparece con más fuerza en los entornos IoT, donde se publica el 50,7\,\% de los estudios.
+
+\subsection{Desconexión entre detección y trazabilidad forense}
+
+\citet{dunsin2024} sitúan la custodia de la evidencia y la reconstrucción de la línea temporal entre las funciones de la IA en DFIR. En el corpus, 122 de los 134 estudios no tratan la preservación de la evidencia, 129 trabajan solo con tráfico de red y 3 usan solo bitácoras de autenticación, la fuente con la que un analista reconstruye la secuencia de intentos de un incidente de fuerza bruta. El marco LAFR-IoT \citep{islam2026} es el único que acota la preservación de la evidencia junto con la detección, y su F1 de 0,085 para la fuerza bruta indica que esa integración todavía no se acompaña de un desempeño competitivo. La norma ISO/IEC 27037 \citep{iso27037} exige identificar, recolectar, adquirir y preservar la evidencia, y ningún estudio del corpus cubre las cuatro actividades con un modelo de detección.
+
+\subsection{Ausencia de comparación con controles sin IA}
+
+El componente de comparación del marco PICOC quedó sin evidencia suficiente. Solo \citet{mittal2025}, frente a un cortafuegos de aplicaciones web basado en reglas, y \citet{khedkar2026}, frente a Snort, compararon la IA con un control en uso. El modelo de \citet{park2021}, basado en pesos y en una lista negra sobre las bitácoras de los enrutadores, representa el tipo de control con el que la IA debería medirse, y ningún estudio del corpus lo reprodujo como línea base. Sin esa comparación no se puede cuantificar cuánto mejora la IA sobre los umbrales, las firmas y las reglas que hoy usan los equipos de seguridad, que era la pregunta central de RQ4.
+
+\subsection{Cobertura limitada de protocolos y de variantes del ataque}
+
+SSH y FTP reúnen la mayor parte de la evidencia porque son las clases de fuerza bruta de CICIDS2017 y CSE-CIC-IDS2018. HTTPS aparece en 6 estudios y el tráfico cifrado se evaluó de forma explícita en 3, entre ellos el de \citet{luxemburk2021}, con una tasa de verdaderos positivos de 0,938 en la fuerza bruta HTTPS sobre una red troncal. El \textit{password spraying} aparece en 1 estudio y el \textit{credential stuffing} en 2, y la fuerza bruta lenta o distribuida no tiene resultados en el corpus incluido. Estas variantes reparten pocos intentos entre muchas cuentas o direcciones, y los datasets dominantes no las contienen como clase propia.
+
+\subsection{Limitaciones de la revisión}\label{sec:limitaciones}
+
+El alcance documental se limitó a cuatro bases, a publicaciones en inglés o español y al periodo 2021-2026, y en ACM Digital Library la búsqueda se restringió al resumen. Uno de los estudios de control se eligió después de ejecutar la búsqueda, lo que reduce su valor como prueba de sensibilidad. El 41\,\% de los estudios incluidos (55) se evaluó solo con su resumen porque el texto no estaba disponible en acceso abierto ni en las suscripciones institucionales, con pérdidas concentradas en IEEE. Esos estudios se clasificaron en la banda baja y se excluyeron del conjunto principal, y el análisis de sensibilidad (Tabla~\ref{tab:sensibilidad}) no alteró los patrones. La calidad y la extracción se apoyaron en reglas aplicadas al texto con su página de evidencia, y pueden contener errores puntuales, como un dataset citado solo en una tabla comparativa. \pendiente{resultado de la doble revisión ciega y valores de Kappa.} Los vacíos recurrentes y su efecto sobre la síntesis se condensan en la Tabla~\ref{tab:cierre}.
+
+\begin{table}[htbp]
+\centering
+\caption{Cierre analítico de los vacíos recurrentes, su impacto metodológico y sus implicaciones operativas.}\label{tab:cierre}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.6cm}rrr>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+Vacío recurrente & k & n & \% & Impacto en la síntesis & Implicación para una propuesta\\
+\midrule
+Sin comparación con controles sin IA & 132 & 134 & 98,5 & Impide medir la mejora sobre umbrales, firmas y reglas & Incluir como línea base el control en uso con las mismas métricas\\
+Sin código publicado & 130 & 134 & 97,0 & Impide reproducir el preprocesamiento y el modelo & Publicar el código y la versión de los datos\\
+Sin trazabilidad forense & 122 & 134 & 91,0 & Los resultados no son utilizables como evidencia & Documentar la integridad (\textit{hash}) y el registro de acciones\\
+Sin validación externa & 120 & 134 & 89,6 & La generalización a otra red queda sin evidencia & Validar en un segundo dataset o en tráfico real\\
+Desbalance sin tratamiento informado & 71 & 134 & 53,0 & La exactitud global oculta la clase minoritaria & Informar F1 y recall de la clase de fuerza bruta\\
+Validación no informada & 49 & 134 & 36,6 & No se puede descartar la fuga de datos & Describir la partición y deduplicar los flujos\\
+Protocolo no informado & 41 & 134 & 30,6 & Se desconoce el servicio protegido & Nombrar el servicio y la herramienta de ataque\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+En la Tabla~\ref{tab:cierre}, los tres vacíos de mayor peso, la falta de comparación con controles sin IA (98,5\,\%), de código publicado (97,0\,\%) y de trazabilidad forense (91,0\,\%), afectan directamente a la posibilidad de atribuir la mejora a la IA, de reproducir los resultados y de usarlos como evidencia. Los vacíos de reporte de la parte inferior, como la validación (36,6\,\%) o el protocolo (30,6\,\%), condicionan la comparación entre estudios. Las implicaciones de la columna derecha se concretan en los criterios del apartado siguiente.
+
+\subsection{Implicaciones para la selección de modelos en DFIR}
+
+Los vacíos anteriores se traducen en seis criterios para seleccionar un modelo de detección de fuerza bruta en un contexto de respuesta a incidentes y análisis forense. Ningún estudio del corpus cumplió los seis a la vez.
+\begin{enumerate}
+  \item \textbf{Métrica de la clase.} Informar F1 y recall de la clase de fuerza bruta junto a la exactitud global, porque exactitudes globales del 97\,\% o más coexistieron con F1 de 0 a 0,708 en esa clase \citep{alalawi2026,tuteja2025}.
+  \item \textbf{Validación sin fuga.} Usar particiones temporales o por grupos, deduplicar los flujos y validar en un conjunto externo, dado el efecto de los duplicados medido por \citet{solc2026} y \citet{eissa2026}.
+  \item \textbf{Evidencia preservable.} Operar sobre flujos y bitácoras de autenticación que el analista pueda conservar, y explicar cada alerta, como hacen las explicaciones SHAP de \citet{mittal2025}.
+  \item \textbf{Coste operativo.} Informar la latencia y los recursos de despliegue, reportados en 49 de los 134 estudios.
+  \item \textbf{Integridad de la evidencia.} Documentar el \textit{hash} y el registro de acciones conforme a ISO/IEC 27037 \citep{iso27037}, tratados en 4 estudios.
+  \item \textbf{Reproducibilidad.} Publicar el código y los datos, como hicieron 4 estudios.
+\end{enumerate}
+
+% ============================================================================
+\section{Conclusiones}\label{sec:conclusiones}
+
+Esta revisión sistemática examinó la aplicación de la inteligencia artificial a la detección de ataques de fuerza bruta contra servicios de autenticación en red entre 2021 y 2026, con 134 estudios incluidos, 79 de ellos evaluados a texto completo. La producción creció de 7 estudios en 2021 a 50 en 2026 y se concentró en SSH (70 estudios) y FTP (61), en modelos de aprendizaje profundo (97) y supervisado clásico (95) y en tres datasets públicos, CICIDS2017, CSE-CIC-IDS2018 y CICIoT2023.
+
+El desempeño informado para la clase de fuerza bruta tuvo una mediana del F1 de 0,975, con 0,993 en CSE-CIC-IDS2018 y 0,744 en CICIoT2023. En los entornos IoT multiclase se registraron F1 entre 0 y 0,708, valores que la exactitud global no refleja, y dos estudios midieron cómo los flujos duplicados inflan los resultados de los datasets clásicos. Solo 14 estudios validaron con un conjunto externo.
+
+La respuesta a la pregunta de investigación es que la IA se aplica sobre todo como clasificador de flujos de red entrenado y evaluado en datasets públicos de laboratorio, con un desempeño alto en SSH y FTP que depende del dataset y que no se ha comparado con los controles en uso, ya que solo 2 estudios incluyeron un control sin IA. Su valor forense es todavía bajo, porque 122 de los 134 estudios no tratan la preservación de la evidencia y solo 5 usan bitácoras de autenticación. Los seis criterios propuestos ofrecen una guía para seleccionar modelos en DFIR a partir de estas carencias.
+
+\subsection{Líneas abiertas de investigación}
+
+La revisión deja abiertas cinco líneas, cada una derivada de un vacío medido. Hacen falta datasets recientes, sin duplicados y con bitácoras de autenticación, porque 61 estudios dependen de datos de 2018 o anteriores. Falta evaluar el \textit{password spraying}, presente en 1 estudio, la fuerza bruta lenta o distribuida, sin resultados en el corpus, y el tráfico cifrado, evaluado en 3. La comparación con líneas base sin IA, presente en 2 estudios, y la integración de la detección con la preservación de la evidencia, presente en 4, completan la agenda.
+
+% ============================================================================
+\section*{Disponibilidad de los datos}
+Los datos que sustentan esta revisión, que incluyen el protocolo, las cadenas de búsqueda, los registros, las decisiones de cribado y de elegibilidad con su página de evidencia, la evaluación de la calidad y la matriz de extracción, se depositarán en Zenodo. \pendiente{DOI de Zenodo.}
+
+\section*{Agradecimientos}
+\pendiente{agradecimientos, si corresponde.}
+
+\section*{Contribución de los autores}
+\pendiente{confirmar con el tutor. Propuesta. E.\,M.\,Lucas Gomez, conceptualización, metodología, búsqueda, cribado, extracción, análisis y redacción del borrador original. H.\,Velasteguí-Izurieta, supervisión, revisión de la submuestra, validación y revisión del manuscrito. Ambos autores aprobaron la versión final.}
+
+\section*{Conflicto de intereses}
+Los autores declaran no tener conflictos de intereses.
+
+% ============================================================================
+\newpage
+\renewcommand{\refname}{Referencias}
+\begin{thebibliography}{99}
+\small
+
+\bibitem[Abdulganiyu et~al.(2023)]{abdulganiyu2023}
+Abdulganiyu, O.~H., Ait~Tchakoucht, T., \& Saheed, Y.~K. (2023). A systematic literature review for network intrusion detection system (IDS). \textit{International Journal of Information Security, 22}(5), 1125--1162. \url{https://doi.org/10.1007/s10207-023-00682-2}
+
+\bibitem[Agghey et~al.(2021)]{agghey2021}
+Agghey, A.~Z., Mwinuka, L.~J., Pandhare, S.~M., Dida, M.~A., \& Ndibwile, J.~D. (2021). Detection of username enumeration attack on SSH protocol: Machine learning approach. \textit{Symmetry, 13}(11), 2192. \url{https://doi.org/10.3390/sym13112192}
+
+\bibitem[Alalawi(2026)]{alalawi2026}
+Alalawi, K. (2026). Explaining the black box: An XAI-driven trustworthiness audit of ML-based IoT intrusion detection across attack categories. \textit{IEEE Access, 14}, 150287--150314. \url{https://doi.org/10.1109/ACCESS.2026.3738040}
+
+\bibitem[Alenezi et~al.(2026)]{alenezi2026}
+Alenezi, M.~F., Alotaibi, F.~M., Alturki, B., Tayeb, A.~J., Alsulami, A.~A., \& Alhejaili, A. (2026). A family-aware hierarchical XGBoost framework for efficient IoT intrusion detection. \textit{Computer Modeling in Engineering \& Sciences, 148}(3). \url{https://doi.org/10.32604/cmes.2026.085678}
+
+\bibitem[Alolaqi et~al.(2025)]{alolaqi2025}
+Alolaqi, M., Algailani, A., \& Frikha, M. (2025). How to detect FTP-brute force attack by IDS using machine learning. En \textit{2025 IEEE Twelfth International Conference on Communications and Networking (ComNet)} (pp.~1--12). IEEE. \url{https://doi.org/10.1109/ComNet68251.2025.11325159}
+
+\bibitem[Alotibi y Alshammari(2023)]{alotibi2023}
+Alotibi, N., \& Alshammari, M. (2023). Deep learning-based intrusion detection: A novel approach for identifying brute-force attacks on FTP and SSH protocol. \textit{International Journal of Advanced Computer Science and Applications, 14}(6). \url{https://doi.org/10.14569/IJACSA.2023.0140612}
+
+\bibitem[Bucur et~al.(2026)]{bucur2026}
+Bucur, C.-E., Crihan, G., \& Robe-Voinea, E.-G. (2026). Enhancing intrusion prevention systems through hybrid AI-driven log analysis: A framework for predictive blocking. \textit{Computers, Materials \& Continua}. \url{https://doi.org/10.32604/cmc.2026.085650}
+
+\bibitem[Cohen(1960)]{cohen1960}
+Cohen, J. (1960). A coefficient of agreement for nominal scales. \textit{Educational and Psychological Measurement, 20}(1), 37--46. \url{https://doi.org/10.1177/001316446002000104}
+
+\bibitem[Dara et~al.(2024)]{dara2024}
+Dara, N., Shankar, P., Arvind, P.~V., \& Singh, V. (2024). Intelligent insight into IoT threats: Leveraging advanced analytics with honeypots for anomaly detection. En \textit{2024 IEEE 9th International Conference for Convergence in Technology (I2CT)} (pp.~1--6). IEEE. \url{https://doi.org/10.1109/I2CT61223.2024.10543511}
+
+\bibitem[D'hooge et~al.(2023)]{dhooge2023}
+D'hooge, L., Verkerken, M., Wauters, T., De~Turck, F., \& Volckaert, B. (2023). Investigating generalized performance of data-constrained supervised machine learning models on novel, related samples in intrusion detection. \textit{Sensors, 23}(4), 1846. \url{https://doi.org/10.3390/s23041846}
+
+\bibitem[Dunsin et~al.(2024)]{dunsin2024}
+Dunsin, D., Ghanem, M.~C., Ouazzane, K., \& Vassilev, V. (2024). A comprehensive analysis of the role of artificial intelligence and machine learning in modern digital forensics and incident response. \textit{Forensic Science International: Digital Investigation, 48}, 301675. \url{https://doi.org/10.1016/j.fsidi.2023.301675}
+
+\bibitem[Eissa et~al.(2026)]{eissa2026}
+Eissa, M.~S., Eldemerdash, H.~D., Abousaif, E.~K., \& Maghraby, F.~A. (2026). Exposing and correcting the unit-of-evaluation fallacy in intrusion detection system (IDS) evaluation. En \textit{International Conference for Innovations in Intelligent Computing and Cybersecurity (IICC 2026), 16th ICEENG International Congress on Electrical Engineering} (pp.~1--6). IEEE. \url{https://doi.org/10.1109/IICC69623.2026.11581954}
+
+\bibitem[Engelen et~al.(2021)]{engelen2021}
+Engelen, G., Rimmer, V., \& Joosen, W. (2021). Troubleshooting an intrusion detection dataset: The CICIDS2017 case study. En \textit{2021 IEEE Security and Privacy Workshops (SPW)} (pp.~7--12). IEEE. \url{https://doi.org/10.1109/SPW53761.2021.00009}
+
+\bibitem[Faisal et~al.(2025)]{faisal2025}
+Faisal, A., Hasan, M.~A., Khan, R.~T., \& Rahman, M.~M. (2025). SwinFlow-IDS: A flow-to-image baseline for encrypted intrusion detection on HIKARI-2021. En \textit{International Conference on Computer and Information Technology (ICCIT)} (pp.~4974--4979). IEEE. \url{https://doi.org/10.1109/ICCIT68739.2025.11491732}
+
+\bibitem[Firouzi et~al.(2025)]{firouzi2025}
+Firouzi, A., Dadkhah, S., Maret, S.~A., \& Ghorbani, A.~A. (2025). DataSense: A real-time sensor-based benchmark dataset for attack analysis in IIoT with multi-objective feature selection. \textit{Electronics, 14}(20), 4095. \url{https://doi.org/10.3390/electronics14204095}
+
+\bibitem[Hajjouz y Avksentieva(2024)]{hajjouz2024}
+Hajjouz, A., \& Avksentieva, E. (2024). Evaluating the effectiveness of the CatBoost classifier in distinguishing benign traffic, FTP BruteForce and SSH BruteForce traffic. En \textit{2024 9th International Conference on Signal and Image Processing (ICSIP)} (pp.~351--358). IEEE. \url{https://doi.org/10.1109/ICSIP61881.2024.10671552}
+
+\bibitem[Hamza y Al-Janabi(2024)]{hamza2024}
+Hamza, A.~A., \& Al-Janabi, J.~S.~U. (2024). Detecting brute force attacks on SSH and FTP protocol using machine learning: A survey. \textit{Journal of Al-Qadisiyah for Computer Science and Mathematics, 16}(1). \url{https://doi.org/10.29304/jqcsm.2024.16.11432}
+
+\bibitem[Hancock et~al.(2021)]{hancock2021}
+Hancock, J., Khoshgoftaar, T.~M., \& Leevy, J.~L. (2021). Detecting SSH and FTP brute force attacks in big data. En \textit{2021 20th IEEE International Conference on Machine Learning and Applications (ICMLA)} (pp.~760--765). IEEE. \url{https://doi.org/10.1109/ICMLA52953.2021.00126}
+
+\bibitem[Heigl et~al.(2021)]{heigl2021}
+Heigl, M., Weigelt, E., Urmann, A., Fiala, D., \& Schramm, M. (2021). Exploiting the outcome of outlier detection for novel attack pattern recognition on streaming data. \textit{Electronics, 10}(17), 2160. \url{https://doi.org/10.3390/electronics10172160}
+
+\bibitem[Hynek et~al.(2020)]{hynek2020}
+Hynek, K., Beneš, T., Čejka, T., \& Kubátová, H. (2020). Refined detection of SSH brute-force attackers using machine learning. En \textit{ICT Systems Security and Privacy Protection (SEC 2020), IFIP Advances in Information and Communication Technology} (Vol.~580, pp.~49--63). Springer. \url{https://doi.org/10.1007/978-3-030-58201-2_4}
+
+\bibitem[{International Organization for Standardization [ISO]}(2012)]{iso27037}
+International Organization for Standardization. (2012). \textit{ISO/IEC 27037:2012 Information technology --- Security techniques --- Guidelines for identification, collection, acquisition and preservation of digital evidence}. Consultado el 5 de noviembre de 2026, de \url{https://www.iso.org/standard/44381.html}
+
+\bibitem[Islam et~al.(2026)]{islam2026}
+Islam, M., Ratul, M.~H., Aurin, T.~T., \& Hossain, S. (2026). LAFR-IoT: A lightweight AI-driven network forensic readiness framework for resource-constrained IoT-edge devices. \textit{AIUB Journal of Science and Engineering, 25}(1), 112--122. \url{https://doi.org/10.53799/8s5v6c24}
+
+\bibitem[Jamshidi et~al.(2026)]{jamshidi2026}
+Jamshidi, S., Wahab, O.~A., Herrero, R., Khomh, F., Bellaiche, M., Keivanpour, S., Shahabi, N., Nikanjam, A., \& Nafi, K.~W. (2026). Think fast: Real-time IoT intrusion reasoning using IDS and LLMs at the edge gateway. \textit{IEEE Internet of Things Journal, 13}(8), 15485--15513. \url{https://doi.org/10.1109/JIOT.2026.3656738}
+
+\bibitem[Kalafatidis et~al.(2025)]{kalafatidis2025}
+Kalafatidis, S., Papageorgopoulos, N., Kartakoullis, A., \& Ledakis, G. (2025). LLM-enhanced intrusion detection for containerized applications: A two-tier strategy for SDN and Kubernetes environments. En \textit{Lecture Notes in Computer Science} (pp.~55--73). Springer. \url{https://doi.org/10.1007/978-3-032-00642-4_4}
+
+\bibitem[Kapustin et~al.(2025)]{kapustin2025}
+Kapustin, V., Paulauskas, N., \& Paulikas, S. (2025). Feature importance analysis for encrypted brute-force attack detection based on machine learning techniques. En \textit{2025 IEEE Open Conference of Electrical, Electronic and Information Sciences (eStream)} (pp.~1--9). IEEE. \url{https://doi.org/10.1109/eStream66938.2025.11016861}
+
+\bibitem[Kgote et~al.(2025)]{kgote2025}
+Kgote, O., Isong, B., Abu-Mahfouz, A.~M., \& Dladlu, N. (2025). IoT smart home security: Improving cyberattacks detection with stacked ensemble methods. En \textit{Communications in Computer and Information Science} (pp.~241--256). Springer. \url{https://doi.org/10.1007/978-3-031-94940-1_20}
+
+\bibitem[Khedkar et~al.(2026)]{khedkar2026}
+Khedkar, S., Kasodariya, D., Yedurkar, A., \& Chandane, M. (2026). Can machine learning improve Snort's detection? En \textit{International Seminar on Intelligent Technology and Its Applications (ISITIA)} (pp.~792--797). IEEE. \url{https://doi.org/10.1109/ISITIA71267.2026.11642385}
+
+\bibitem[Khedkar et~al.(2026b)]{khedkar2026b}
+Khedkar, S., Gulhane, A., Porwal, K., \& Chandane, M. (2026). Can machine learning improve Suricata's detection? En \textit{Proceedings of the 5th International Conference on Computer Networks, Big Data and IoT (ICCBI 2026)}. \url{https://doi.org/10.1109/ICCBI68589.2026.11619909}
+
+\bibitem[Kitchenham y Charters(2007)]{kitchenham2007}
+Kitchenham, B., \& Charters, S. (2007). \textit{Guidelines for performing systematic literature reviews in software engineering} (Technical Report EBSE-2007-01). Keele University y Durham University.
+
+\bibitem[Kristyanto et~al.(2022)]{kristyanto2022}
+Kristyanto, M.~A., Krisnahati, I., Rawung, F., Dzhalila, D., Nurwibawa, B.~D., Murti, W.~B., Pratomo, B.~A., \& Shiddiqi, A.~M. (2022). SSH bruteforce attack classification using machine learning. En \textit{2022 10th International Conference on Information and Communication Technology (ICoICT)} (pp.~116--119). IEEE. \url{https://doi.org/10.1109/ICoICT55009.2022.9914864}
+
+\bibitem[Kummerow et~al.(2024)]{kummerow2024}
+Kummerow, A., Abrha, E., Eisenbach, M., \& Rösch, D. (2024). Unsupervised anomaly detection and explanation in network traffic with transformers. \textit{Electronics, 13}(22), 4570. \url{https://doi.org/10.3390/electronics13224570}
+
+\bibitem[Lakshminarayana y Santhi~Thilagam(2026)]{lakshminarayana2026}
+Lakshminarayana, S., \& Santhi~Thilagam, P. (2026). MQTT Spectrum: A comprehensive and version-agnostic dataset for intrusion detection in MQTT-based IoMT deployments. \textit{Internet of Things, 37}, 101939. \url{https://doi.org/10.1016/j.iot.2026.101939}
+
+\bibitem[Landis y Koch(1977)]{landis1977}
+Landis, J.~R., \& Koch, G.~G. (1977). The measurement of observer agreement for categorical data. \textit{Biometrics, 33}(1), 159--174. \url{https://doi.org/10.2307/2529310}
+
+\bibitem[Liu et~al.(2026)]{liu2026}
+Liu, C., Guo, Z., Liu, D., \& Meng, S. (2026). One-class autoencoder anomaly detection on CICIDS2017: Thresholding, failure modes, and an entity-time aggregation patch. En \textit{International Conference on High Performance Compilation, Computing and Communications (HP3C)} (pp.~33--39). ACM. \url{https://doi.org/10.1145/3833907.3833913}
+
+\bibitem[Luxemburk et~al.(2021)]{luxemburk2021}
+Luxemburk, J., Hynek, K., \& Čejka, T. (2021). Detection of HTTPS brute-force attacks with packet-level feature set. En \textit{2021 IEEE 11th Annual Computing and Communication Workshop and Conference (CCWC)} (pp.~114--122). IEEE. \url{https://doi.org/10.1109/CCWC51732.2021.9375998}
+
+\bibitem[Mittal et~al.(2025)]{mittal2025}
+Mittal, A., Keshap, P., \& Hosabettu, A. (2025). AI-driven real-time API security: Explainable threat detection for cloud environments. En \textit{IEEE International Carnahan Conference on Security Technology (ICCST)} (pp.~1--7). IEEE. \url{https://doi.org/10.1109/ICCST63435.2025.11293949}
+
+\bibitem[Nandi et~al.(2025)]{nandi2025}
+Nandi, S.~K., Ratti, R., Singh, S.~R., \& Nandi, S. (2025). Prompt engineering-based network intrusion detection system. \textit{IEEE Access, 13}, 190859--190871. \url{https://doi.org/10.1109/ACCESS.2025.3629761}
+
+\bibitem[Neto et~al.(2023)]{neto2023}
+Neto, E.~C.~P., Dadkhah, S., Ferreira, R., Zohourian, A., Lu, R., \& Ghorbani, A.~A. (2023). CICIoT2023: A real-time dataset and benchmark for large-scale attacks in IoT environment. \textit{Sensors, 23}(13), 5941. \url{https://doi.org/10.3390/s23135941}
+
+\bibitem[Oladipupo et~al.(2026)]{oladipupo2026}
+Oladipupo, O.~O., Ijeh, A.~P., \& Okokpujie, K.~O. (2026). A lightweight LoRA-adapted GRU autoencoder with directional drift detection for encrypted IoT anomaly detection. \textit{Computation, 14}(10), 255. \url{https://doi.org/10.3390/computation14100255}
+
+\bibitem[Otoom et~al.(2023)]{otoom2023}
+Otoom, A.~F., Eleisah, W., \& Abdallah, E.~E. (2023). Deep learning for accurate detection of brute force attacks on IoT networks. \textit{Procedia Computer Science, 220}, 291--298. \url{https://doi.org/10.1016/j.procs.2023.03.038}
+
+\bibitem[Page et~al.(2021)]{page2021}
+Page, M.~J., McKenzie, J.~E., Bossuyt, P.~M., Boutron, I., Hoffmann, T.~C., Mulrow, C.~D., Shamseer, L., Tetzlaff, J.~M., Akl, E.~A., Brennan, S.~E., Chou, R., Glanville, J., Grimshaw, J.~M., Hróbjartsson, A., Lalu, M.~M., Li, T., Loder, E.~W., Mayo-Wilson, E., McDonald, S., \ldots\ Moher, D. (2021). The PRISMA 2020 statement: An updated guideline for reporting systematic reviews. \textit{BMJ, 372}, n71. \url{https://doi.org/10.1136/bmj.n71}
+
+\bibitem[Park et~al.(2021)]{park2021}
+Park, J.-H., Kim, J., Gupta, B.~B., \& Park, N. (2021). Network log-based SSH brute-force attack detection model. \textit{Computers, Materials \& Continua, 68}(1), 887--901. \url{https://doi.org/10.32604/cmc.2021.015172}
+
+\bibitem[Rethlefsen et~al.(2021)]{rethlefsen2021}
+Rethlefsen, M.~L., Kirtley, S., Waffenschmidt, S., Ayala, A.~P., Moher, D., Page, M.~J., Koffel, J.~B., \& PRISMA-S Group. (2021). PRISMA-S: An extension to the PRISMA statement for reporting literature searches in systematic reviews. \textit{Systematic Reviews, 10}(1), 39. \url{https://doi.org/10.1186/s13643-020-01542-z}
+
+\bibitem[Şeker et~al.(2026)]{seker2026}
+Şeker, Ö., Anacur, C.~A., Burukanli, M., \& Ari, D. (2026). An imbalance-aware nested cross-validation framework for IoT attack-family classification on the full CICIoT2023 dataset. En \textit{International Artificial Intelligence and Data Processing Symposium (IDAP)} (pp.~1--15). IEEE. \url{https://doi.org/10.1109/IDAP71869.2026.11728170}
+
+\bibitem[Sengan et~al.(2026)]{sengan2026}
+Sengan, S., Shieh, C.-S., \& Horng, M.-F. (2026). A hybrid blockchain based deep learning model for multivector attack detection in internet of things enabled healthcare systems. \textit{Scientific Reports, 16}(1). \url{https://doi.org/10.1038/s41598-026-40765-3}
+
+\bibitem[Sharafaldin et~al.(2018)]{sharafaldin2018}
+Sharafaldin, I., Habibi~Lashkari, A., \& Ghorbani, A.~A. (2018). Toward generating a new intrusion detection dataset and intrusion traffic characterization. En \textit{Proceedings of the 4th International Conference on Information Systems Security and Privacy (ICISSP)} (pp.~108--116). SciTePress. \url{https://doi.org/10.5220/0006639801080116}
+
+\bibitem[Sharma et~al.(2024)]{sharma2024}
+Sharma, N., Swarnkar, M., \& Zuhair, M. (2024). BruSSH: Early detection of distributed brute force SSH attacks using LSTM. En \textit{International Symposium on Advanced Networks and Telecommunication Systems (ANTS)}. IEEE. \url{https://doi.org/10.1109/ANTS63515.2024.10898570}
+
+\bibitem[Shwaysh et~al.(2025)]{shwaysh2025}
+Shwaysh, M.~M., Hussain, A.-S.~T., Salih, S.~Q., Almulaisi, T.~A., Radhi, A.~D., Majdi, H.~S., \& Desa, H. (2025). Adaptive hybrid information gain and autoencoder-based feature selection with ensemble recurrent extreme learning machine for enhanced network intrusion detection systems. \textit{Journal of Network and Systems Management, 34}(1). \url{https://doi.org/10.1007/s10922-025-09976-3}
+
+\bibitem[Šolc et~al.(2026)]{solc2026}
+Šolc, D., Čatloch, D., \& Chovancová, E. (2026). Machine learning-based detection of DDoS, brute-force and web attacks: A leakage-aware evaluation on CIC-IDS-2017 and CSE-CIC-IDS2018. En \textit{2026 IEEE 24th International Symposium on Intelligent Systems and Informatics (SISY)} (pp.~557--562). IEEE. \url{https://doi.org/10.1109/SISY71351.2026.11738513}
+
+\bibitem[Tuteja et~al.(2025)]{tuteja2025}
+Tuteja, G., Singh, A.~R., \& Yamsani, N. (2025). Anomaly detection in IoT networks using MLP classifier and RT-IoT2022 dataset. En \textit{OPJU International Technology Conference on Smart Computing for Innovation and Advancement in Industry (OTCON)} (pp.~1--6). IEEE. \url{https://doi.org/10.1109/OTCON65728.2025.11070841}
+
+\bibitem[Varshani et~al.(2026)]{varshani2026}
+Varshani, V., Huang, Y., Li, H., Wang, Y., Brierley, C., Arief, B., Oikonomou, G., \& Pope, J. (2026). Unsupervised machine learning for anomaly detection in Thread IoT networks. En \textit{International Conference on Distributed Computing in Smart Systems and the Internet of Things (DCOSS-IoT)} (pp.~663--671). IEEE. \url{https://doi.org/10.1109/DCOSS-IoT69657.2026.00106}
+
+\bibitem[Villegas-Ch et~al.(2025)]{villegas2025}
+Villegas-Ch, W., Gutierrez, R., \& Maldonado~Navarro, A. (2025). Artificial intelligence techniques for enhancing accuracy and efficiency in digital forensic analysis. \textit{Discover Artificial Intelligence, 6}(1), 19. \url{https://doi.org/10.1007/s44163-025-00729-4}
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,3266 @@
+{
+"R0001": [
+"IN",
+"Detección de acceso de botnet (fuerza bruta) en bitácoras SSH, FTP y Kerberos con aprendizaje profundo."
+],
+"R0002": [
+"IN",
+"Intentos de autenticación por fuerza bruta entre las clases detectadas con BiGRU en SDN."
+],
+"R0003": [
+"IN",
+"Brute Force entre las categorías clasificadas con transformer (CICIDS2017)."
+],
+"R0004": [
+"X3c",
+"La fuerza bruta solo se cita como amenaza a dispositivos IoT del hogar; el estudio no la evalúa."
+],
+"R0006": [
+"X3s",
+"«brute-force method» es un método exhaustivo de inferencia de propiedades, no un ataque."
+],
+"R0007": [
+"IN",
+"Ataques reales de fuerza bruta SSH evaluados con clasificadores de aprendizaje automático y Snort."
+],
+"R0008": [
+"IN",
+"Dataset MQTTEEB-D con fuerza bruta de autenticación MQTT; modelos de aprendizaje automático."
+],
+"R0009": [
+"IN",
+"Fuerza bruta entre los ataques detectados por un modelo de aprendizaje profundo en IIoT."
+],
+"R0010": [
+"X3s",
+"«brute-force approaches» se refiere a clasificación extrema multietiqueta, no a un ataque."
+],
+"R0011": [
+"IN",
+"Prototipo evaluado con escenarios de fuerza bruta; modelos entrenados con CICIDS2017 y otros. Verificar IA y resultados por clase en TC."
+],
+"R0012": [
+"IN",
+"Imágenes por clase de ataque (incluye fuerza bruta) con GAN y CNN sobre CICIDS. Verificar si hay clasificación con métricas por clase."
+],
+"R0013": [
+"IN",
+"Genera ataques adversarios de tipo Bruteforce sobre CICIDS2017 y mide la detección de varios clasificadores. Caso límite (robustez adversaria): verificar I3 en TC."
+],
+"R0014": [
+"IN",
+"Datasets con clases de password attacks y brute force; detección con aprendizaje por refuerzo profundo."
+],
+"R0015": [
+"IN",
+"Dataset IIoT propio sobre MQTT con fuerza bruta; aprendizaje federado."
+],
+"R0016": [
+"IN",
+"Detección temprana de fuerza bruta SSH distribuida con LSTM."
+],
+"R0017": [
+"IN",
+"Evaluación con escenarios simulados de fuerza bruta en IoT; aprendizaje federado y honeypots."
+],
+"R0018": [
+"IN",
+"Detección de fuerza bruta SSH con Random Forest sobre NF-UQ-NIDSv2."
+],
+"R0019": [
+"IN",
+"Clasificación de ataques IoT que incluye fuerza bruta (aprendizaje automático)."
+],
+"R0020": [
+"IN",
+"Reporta F1 específico para Brute Force en IoT-23 con red Xception optimizada."
+],
+"R0021": [
+"X3c",
+"Ensayo sobre seguridad en la nube; los ataques de autenticación solo se citan como contexto."
+],
+"R0022": [
+"IN",
+"Módulo UEBA para intentos fallidos de inicio de sesión dentro de un IDS híbrido con Random Forest (CICIDS2017)."
+],
+"R0023": [
+"IN",
+"Análisis de flujos y paquetes centrado en ataques de fuerza bruta (MQTT) con aprendizaje automático."
+],
+"R0024": [
+"IN",
+"Ataque de enumeración de usuarios sobre SSH (fase previa de la fuerza bruta) con aprendizaje automático. Caso límite para I3."
+],
+"R0025": [
+"IN",
+"Clasificación de fuerza bruta en la capa de aplicación (FTP, SSH) con árboles de decisión y Random Forest."
+],
+"R0026": [
+"IN",
+"Clases Brute Force FTP y SSH de CICIDS2017 con SVM, árbol de decisión y Random Forest."
+],
+"R0027": [
+"IN",
+"Dataset RT-IoT2022 con fuerza bruta SSH; modelos de boosting."
+],
+"R0028": [
+"IN",
+"Honeypot con pruebas de inicio de sesión por fuerza bruta y Random Forest."
+],
+"R0029": [
+"IN",
+"Fuerza bruta de autenticación MQTT entre los ataques; marco distribuido de aprendizaje automático."
+],
+"R0030": [
+"X3c",
+"La fuerza bruta solo se menciona como ejemplo genérico de lo que puede detectar un IDS."
+],
+"R0031": [
+"IN",
+"Dataset IoT con clase de fuerza bruta; aprendizaje automático con SHAP."
+],
+"R0032": [
+"IN",
+"Experimento con autoencoder que reporta dificultades con la fuerza bruta lenta (CICIDS2017). Verificar en TC si es estudio primario (E8)."
+],
+"R0033": [
+"X3o",
+"El estudio se centra en DDoS; adivinación de contraseñas solo citada como contexto."
+],
+"R0034": [
+"X3s",
+"Conducción autónoma; «brute-force implementation» no es un ataque."
+],
+"R0035": [
+"IN",
+"Reporta exactitud específica para Brute Force (CICIDS2017)."
+],
+"R0036": [
+"IN",
+"Brute Force entre los ataques clasificados (UNSW-NB15, NSL-KDD) con GRU."
+],
+"R0037": [
+"IN",
+"Dataset IoT-23 con intentos de fuerza bruta; IDS híbrido."
+],
+"R0038": [
+"IN",
+"Usa datasets CIC-IDS recientes, que contienen clases de fuerza bruta. Verificar desagregación en TC."
+],
+"R0039": [
+"IN",
+"Desbalance en CIC-IoT 2023 con la fuerza bruta como clase minoritaria; Random Forest y LightGBM."
+],
+"R0040": [
+"IN",
+"CICIoT2023 (incluye fuerza bruta) con XGBoost."
+],
+"R0041": [
+"X3o",
+"Ataques de desautenticación Wi-Fi y flood, no adivinación de credenciales."
+],
+"R0042": [
+"IN",
+"Fuerza bruta de autenticación MQTT; LSTM."
+],
+"R0043": [
+"IN",
+"Patrones de ataques de diccionario detectados con aprendizaje automático y entropía."
+],
+"R0044": [
+"IN",
+"Escenarios de fuerza bruta en CICIDS2017 y CICIDS2018 con RNN con atención."
+],
+"R0045": [
+"IN",
+"Web Brute Force de CICIDS2017 con aprendizaje automático."
+],
+"R0046": [
+"IN",
+"Brute Force entre las clases del tráfico clasificado con GNN."
+],
+"R0047": [
+"IN",
+"Clase Metasploit Brute Force SSH con regresión logística y matriz de confusión."
+],
+"R0048": [
+"X6",
+"Sistema de bloqueo con PIN aleatorio, sin modelo de aprendizaje automático para detectar."
+],
+"R0049": [
+"IN",
+"Detección de fuerza bruta SSH con XGBoost sobre CSE-CIC-IDS2018 (AWS)."
+],
+"R0050": [
+"IN",
+"Datos sintéticos para clases minoritarias, incluida la fuerza bruta (CICIDS-2017)."
+],
+"R0051": [
+"IN",
+"Detección de credential stuffing en API con Isolation Forest."
+],
+"R0052": [
+"IN",
+"Modelos de aprendizaje profundo para fuerza bruta (MSCAD)."
+],
+"R0053": [
+"IN",
+"Detección de credential stuffing en API con IA."
+],
+"R0054": [
+"IN",
+"CICIoT2023 con fuerza bruta; clasificadores de aprendizaje automático."
+],
+"R0055": [
+"IN",
+"Dataset CICIoT2023 con fuerza bruta y evaluación con aprendizaje automático. Verificar resultados por clase en TC."
+],
+"R0056": [
+"IN",
+"CSE-CIC-IDS2018 (fuerza bruta SSH) con Random Forest y XAI."
+],
+"R0057": [
+"IN",
+"Detección de fuerza bruta en tráfico cifrado con autoencoder."
+],
+"R0058": [
+"IN",
+"F1 específico para fuerza bruta en MQTT con modelos de árboles."
+],
+"R0059": [
+"X3s",
+"Cerradura física con sensor triboeléctrico."
+],
+"R0060": [
+"IN",
+"XGBoost multiclase que identifica fuerza bruta."
+],
+"R0061": [
+"IN",
+"Ensamble apilado con resultados para Brute Force en IoT."
+],
+"R0062": [
+"IN",
+"Dataset real con clase de fuerza bruta y modelos de IA de referencia."
+],
+"R0063": [
+"IN",
+"Control C6 (sustituto, 2026-11-12). Detección de fuerza bruta FTP y SSH con transformers (CIC-IDS-2017)."
+],
+"R0064": [
+"IN",
+"MQTT-IoT-IDS2020 con recall para la clase brute-force; aprendizaje federado."
+],
+"R0065": [
+"IN",
+"Detección de intentos de fuerza bruta con LLM en Kubernetes."
+],
+"R0066": [
+"IN",
+"Control C3. Fuerza bruta en MQTT-IoT con aprendizaje profundo."
+],
+"R0067": [
+"IN",
+"Fuerza bruta sobre RTSP (servicio de autenticación) entre los ataques; aprendizaje automático."
+],
+"R0068": [
+"IN",
+"Predicción de fuerza bruta con ensamble de votación."
+],
+"R0069": [
+"IN",
+"Clase brute force de MQTT-IoT-IDS2020 con cinco clasificadores."
+],
+"R0070": [
+"X3c",
+"La fuerza bruta solo se cita como ejemplo de la duración de los ataques; usa UNSW-NB15."
+],
+"R0071": [
+"IN",
+"Clase Brute Force con LSTM."
+],
+"R0072": [
+"IN",
+"Brute Force entre las clases (CIC-IDS2017)."
+],
+"R0073": [
+"X3s",
+"Clasificación de cáncer de piel."
+],
+"R0074": [
+"IN",
+"Clase Brute-force (CSE-CIC-IDS2018) con red neuronal."
+],
+"R0075": [
+"IN",
+"Ataques de adivinación de contraseñas en redes Thread IoT con autoencoder."
+],
+"R0076": [
+"IN",
+"Clases FTP Brute Force y SSH Brute Force con SVM y QSVM."
+],
+"R0077": [
+"IN",
+"Detección de intentos de inicio de sesión por fuerza bruta con aprendizaje automático."
+],
+"R0078": [
+"IN",
+"Fuerza bruta entre los ataques evaluados con IDS y LLM."
+],
+"R0079": [
+"IN",
+"Clase mqtt_bruteforce de MQTT-IoT-IDS2020."
+],
+"R0080": [
+"IN",
+"Muestras de fuerza bruta en IoT clasificadas con redes neuronales (dataset sintético)."
+],
+"R0081": [
+"X8",
+"Estudio general o revisión de técnicas de aprendizaje profundo para seguridad IoT."
+],
+"R0082": [
+"IN",
+"Clase BruteForce (CSE-CIC-IDS2018) con aprendizaje profundo."
+],
+"R0083": [
+"IN",
+"Recall para la clase brute force-ftp."
+],
+"R0084": [
+"IN",
+"Exactitud específica para Brute Force (CICIDS2017)."
+],
+"R0085": [
+"X3c",
+"Control de calidad en manufactura con blockchain; la fuerza bruta solo se lista."
+],
+"R0086": [
+"X3o",
+"Detección de malware IoT; la fuerza bruta solo es el vector de infección."
+],
+"R0087": [
+"IN",
+"Detección de fuerza bruta en IoT con Random Forest."
+],
+"R0088": [
+"IN",
+"Dataset con fuerza bruta; LSTM extendida."
+],
+"R0089": [
+"IN",
+"Dataset DataSense con fuerza bruta y modelos de aprendizaje automático."
+],
+"R0090": [
+"IN",
+"Gemelo digital con LSTM que detecta fuerza bruta."
+],
+"R0091": [
+"IN",
+"Intentos de fuerza bruta en microservicios con GNN."
+],
+"R0092": [
+"X3s",
+"DDoS; «brute-force» se usa como adjetivo del flooding."
+],
+"R0093": [
+"X3c",
+"Testbed IoT con GAN; la fuerza bruta solo se cita como amenaza general."
+],
+"R0094": [
+"IN",
+"Clase Brute force SSH (ISCX2012) con aprendizaje profundo."
+],
+"R0095": [
+"X3o",
+"Ataques de desautenticación, no adivinación de credenciales."
+],
+"R0096": [
+"IN",
+"Clase Brute Force con redes de cápsulas."
+],
+"R0097": [
+"IN",
+"Respuesta a ataques de fuerza bruta SSH con LLM."
+],
+"R0098": [
+"IN",
+"Detección de fuerza bruta en FTP con ensambles."
+],
+"R0099": [
+"X3s",
+"La resistencia criptográfica a la fuerza bruta no es detección."
+],
+"R0100": [
+"X3c",
+"La fuerza bruta solo se cita como amenaza general."
+],
+"R0101": [
+"X3o",
+"Autenticación adaptativa basada en riesgo; no detecta ataques de credenciales."
+],
+"R0102": [
+"X3o",
+"Reconocimiento de iris; no detecta ataques."
+],
+"R0103": [
+"IN",
+"Clase Brute Force con selección de características y red neuronal."
+],
+"R0104": [
+"IN",
+"Detección de valores atípicos con firmas de ataque que agrupan FTP-Patator y SSH-Patator. Verificar en TC el modelo de IA (E6)."
+],
+"R0105": [
+"IN",
+"Clases SSH Brute Force y MQTT Brute Force con modelos de árboles."
+],
+"R0106": [
+"IN",
+"Fuerza bruta SSH entre los ataques, con aprendizaje automático y contadores de hardware."
+],
+"R0107": [
+"IN",
+"Tasa de detección específica de SSH-Patator."
+],
+"R0108": [
+"X3c",
+"La fuerza bruta solo se cita como amenaza general."
+],
+"R0109": [
+"IN",
+"Clases Sparta SSH brute-force y MQTT brute-force con varios modelos."
+],
+"R0110": [
+"IN",
+"Exactitud específica para brute force (CSE-CIC-IDS2018) con redes KAN."
+],
+"R0111": [
+"X3o",
+"Ataques de desautenticación Wi-Fi, no adivinación de credenciales."
+],
+"R0112": [
+"IN",
+"Brute Force entre los ataques detectados en IoV (CIC-IDS-2017 y 2018)."
+],
+"R0113": [
+"IN",
+"Matriz de confusión con la clase Bruteforce (CSE-CIC-IDS2018) y aprendizaje por refuerzo profundo."
+],
+"R0114": [
+"IN",
+"Fuerza bruta SSH y FTP con modelos ocultos de Markov neuronales (CICIDS2018)."
+],
+"R0115": [
+"IN",
+"Ataques SSH, incluida la fuerza bruta, en bitácoras de auditoría con LSTM."
+],
+"R0116": [
+"X3c",
+"La adivinación de contraseñas solo se cita como amenaza general en IoMT."
+],
+"R0117": [
+"IN",
+"Clase Brute force (SNMP-MIB) con GRU."
+],
+"R0118": [
+"IN",
+"Comparación que incluye el ataque de fuerza bruta (honeypots con aprendizaje por refuerzo profundo). Verificar I3 y E7 en TC."
+],
+"R0119": [
+"IN",
+"CICIDS2017 con clases de fuerza bruta SSH y FTP (k-NN), aunque el foco es DDoS. Verificar desagregación en TC."
+],
+"R0120": [
+"X3s",
+"«brute-force» se refiere al ajuste de modelos, no a un ataque."
+],
+"R0121": [
+"X2",
+"Artículo en ruso (el registro marca Idioma: Russian)."
+],
+"R0122": [
+"IN",
+"CIC-IoT 2023 con la categoría Brute Force; CNN y transformer."
+],
+"R0123": [
+"X3c",
+"La fuerza bruta solo se cita como ejemplo general de amenaza."
+],
+"R0124": [
+"IN",
+"Fuerza bruta SSH, lenta y normal, en bitácoras con LSTM y Random Forest."
+],
+"R0125": [
+"IN",
+"Deep-IDS frente a fuerza bruta, entre otros ataques (CIC-IDS2017)."
+],
+"R0126": [
+"X3s",
+"Ataque de aprendizaje automático contra PUF; no es adivinación de credenciales en un servicio de red."
+],
+"R0127": [
+"IN",
+"Recall por ataque, incluido SSH-Patator, con autoencoder (CICIDS2017)."
+],
+"R0128": [
+"X8",
+"Revisión sobre cifrado."
+],
+"R0129": [
+"X3o",
+"Detección de botnets; la fuerza bruta solo es el medio de propagación."
+],
+"R0130": [
+"IN",
+"CIC-IDS2018 con Brute-Force; ensamble híbrido."
+],
+"R0131": [
+"IN",
+"RT-IoT2022 con fuerza bruta SSH; XGBoost."
+],
+"R0132": [
+"X8",
+"Revisión sistemática sobre amenazas internas."
+],
+"R0133": [
+"IN",
+"IDS explicable para IoMT frente a amenazas MQTT, incluida la fuerza bruta. Verificar dataset y clase en TC."
+],
+"R0135": [
+"IN",
+"Entrenamiento con un subconjunto dominado por fuerza bruta (CIC-IDS2017) y MLP. Caso límite: verificar resultados por clase."
+],
+"R0136": [
+"X3o",
+"Ataque Evil Twin; el ataque de diccionario es posterior y no se detecta."
+],
+"R0137": [
+"IN",
+"Detección de fuerza bruta SSH en bitácoras con clustering k-clique y aprendizaje por refuerzo."
+],
+"R0139": [
+"IN",
+"Ataque brute-force en un dataset MQTT con varios modelos de IA."
+],
+"R0140": [
+"X3o",
+"DDoS de baja tasa en SDN; la fuerza bruta solo es contexto."
+],
+"R0141": [
+"IN",
+"Categoría Password/Bruteforce de TON_IoT con aprendizaje federado."
+],
+"R0142": [
+"IN",
+"SVM con la clase BruteForce en ataques de capa de aplicación."
+],
+"R0143": [
+"X3o",
+"Autenticación biométrica; no detecta ataques."
+],
+"R0144": [
+"IN",
+"Detección de fuerza bruta HTTP con árboles de decisión sobre hardware."
+],
+"R0145": [
+"IN",
+"Clases SSH-brute force y FTP-brute force con modelo SDC-GBRU."
+],
+"R0146": [
+"IN",
+"Honeypot para LMS con aprendizaje automático que clasifica la fuerza bruta."
+],
+"R0147": [
+"IN",
+"Exactitud específica para Brute force con CNN profunda (CICIDS)."
+],
+"R0148": [
+"IN",
+"Fuerza bruta SSH en un testbed de niebla con LLM."
+],
+"R0149": [
+"X3o",
+"Detección de escáneres DAST; «brute-force manner» se refiere al reconocimiento, no a credenciales."
+],
+"R0150": [
+"IN",
+"Exactitud específica para brute-force (CICIoT23) con Trans-GAN."
+],
+"R0151": [
+"IN",
+"Fuerza bruta SSH como uno de los tres ataques estudiados; autoencoder."
+],
+"R0152": [
+"IN",
+"Aprendizaje automático frente a las reglas de Suricata con FTP-Patator y SSH-Patator: línea base no IA (RQ4)."
+],
+"R0153": [
+"IN",
+"Fuerza bruta SSH con Suricata y aprendizaje por refuerzo profundo."
+],
+"R0154": [
+"IN",
+"LightGBM que detecta Brute Force FTP y SSH (CICIDS2017)."
+],
+"R0155": [
+"IN",
+"Detección de ataques de fuerza bruta (BFA) con aprendizaje profundo (CICIoT2023)."
+],
+"R0156": [
+"IN",
+"Exactitud específica para FTP-Patator y SSH-Patator con LSTM."
+],
+"R0157": [
+"IN",
+"Umbral por clase con resultados para FTP-Brute (CIC-IDS2018) y XGBoost."
+],
+"R0159": [
+"IN",
+"XGBoost para fuerza bruta FTP y SSH."
+],
+"R0160": [
+"IN",
+"Aprendizaje automático sobre bitácoras para detectar fuerza bruta, entre otros ataques. Verificar dataset y clase en TC."
+],
+"R0161": [
+"IN",
+"EdgeGuard evaluado con escenarios de fuerza bruta (CICIDS2017)."
+],
+"R0162": [
+"IN",
+"Control C7 (sustituto, 2026-11-12). Fuerza bruta SSH y FTP en CSE-CIC-IDS2018 con AUC."
+],
+"R0163": [
+"IN",
+"Aprendizaje no supervisado en CIC-IDS2017, que contiene fuerza bruta. Verificar desagregación en TC."
+],
+"R0164": [
+"IN",
+"Identificación de Brute force con aprendizaje profundo."
+],
+"R0165": [
+"IN",
+"Dataset IoT con fuerza bruta SSH y evaluación con aprendizaje automático."
+],
+"R0166": [
+"IN",
+"Aprendizaje automático para fuerza bruta (inicios de sesión fallidos y tráfico)."
+],
+"R0167": [
+"X3s",
+"Telemedicina; «brute force method» no es un ataque."
+],
+"R0168": [
+"IN",
+"CIC-IoT 2023 con brute force; transformer con grafo de atención."
+],
+"R0169": [
+"X6",
+"HoneyVault: engaño ante la adivinación offline, sin modelo de aprendizaje automático."
+],
+"R0170": [
+"X3s",
+"Resistencia criptográfica a la fuerza bruta."
+],
+"R0171": [
+"IN",
+"Detección de una ventana simulada de fuerza bruta con autoencoder GRU. Caso límite: verificar en TC."
+],
+"R0172": [
+"IN",
+"SVM para Brute force y otros ataques."
+],
+"R0173": [
+"IN",
+"F1 específico para Brute Force (CICIDS2017, tráfico web) con aprendizaje profundo."
+],
+"R0174": [
+"IN",
+"Control C5. Fuerza bruta FTP (CSE-CIC-IDS2018) con aprendizaje automático."
+],
+"R0175": [
+"IN",
+"KNN que clasifica FTP-Patator, SSH-Patator y Web Brute Force."
+],
+"R0176": [
+"IN",
+"Edge-IIoTset con clase de fuerza bruta (password); CNN-DNN."
+],
+"R0177": [
+"IN",
+"Ensamble sobre CICIDS2017, que contiene fuerza bruta. Verificar desagregación en TC."
+],
+"R0178": [
+"IN",
+"Intentos de inicio de sesión como característica para clasificar amenazas en la nube. Caso límite: verificar I3 en TC."
+],
+"R0179": [
+"IN",
+"MQTTEEB-D con Brute Force; aprendizaje automático."
+],
+"R0180": [
+"IN",
+"Detección de brute-force (TON_IoT) con ensamble y aprendizaje profundo."
+],
+"R0181": [
+"IN",
+"Clasificación de Brute Force (CIC-IDS2017) con Random Forest."
+],
+"R0182": [
+"IN",
+"Resultados para la clase de fuerza bruta con aprendizaje automático en IoT."
+],
+"R0183": [
+"X3s",
+"Optimización de UAV; «brute force methods» no es un ataque."
+],
+"R0184": [
+"X3s",
+"Cifrado; la fuerza bruta solo como resistencia."
+],
+"R0185": [
+"IN",
+"Honeypot SSH/Telnet con clasificación de ataques (intentos de inicio de sesión) por aprendizaje automático."
+],
+"R0186": [
+"IN",
+"Random Forest para intentos de inicio de sesión no autorizados en la web."
+],
+"R0187": [
+"IN",
+"F1 específico para Brute Force (CICIoT2023)."
+],
+"R0188": [
+"IN",
+"Aprendizaje federado que detecta Brute Force entre otros ataques."
+],
+"R0189": [
+"IN",
+"Dataset de consumo energético IoMT con fuerza bruta y modelos de aprendizaje automático."
+],
+"R0190": [
+"IN",
+"Clase BruteForce (CICIoT2023) con XGBoost, MLP y aprendizaje federado."
+],
+"R0191": [
+"IN",
+"Deep belief networks con la clase Brute Force (CICIDS2017)."
+],
+"R0192": [
+"IN",
+"Mejora de la detección de Brute Force con árboles de decisión y Random Forest."
+],
+"R0193": [
+"IN",
+"Aprendizaje profundo federado que identifica brute force."
+],
+"R0194": [
+"IN",
+"Aprendizaje federado para fuerza bruta en SSH y FTP."
+],
+"R0195": [
+"IN",
+"Clase minoritaria Brute Force en ataques web (CICIDS-2017)."
+],
+"R0196": [
+"X3o",
+"Amenaza interna por perfil de usuario; no es adivinación de credenciales."
+],
+"R0197": [
+"X3o",
+"Testbed ICS con MITM y desautenticación."
+],
+"R0198": [
+"IN",
+"Resultados por clase, incluida la de fuerza bruta (CIC-IDS-2017), con red neuronal."
+],
+"R0199": [
+"IN",
+"Fuerza bruta en AMQP. El título dice «Signature-Based»: verificar en TC si hay modelo de IA (E6)."
+],
+"R0200": [
+"IN",
+"Honeypot multiprotocolo con fuerza bruta SSH, credential stuffing HTTP y Random Forest."
+],
+"R0201": [
+"IN",
+"Brute force entre los ataques probados con ensambles."
+],
+"R0202": [
+"IN",
+"Fuerza bruta SSH entre los ataques IoT con MLP. Verificar la clase en TC."
+],
+"R0203": [
+"IN",
+"WGAN para desbalance en CIC-IDS-2017 con clase brute-force."
+],
+"R0204": [
+"IN",
+"Dataset EmuIoT-VT con brute force y modelos de aprendizaje."
+],
+"R0205": [
+"X3s",
+"Seguridad de forma de onda; no es adivinación de credenciales."
+],
+"R0206": [
+"IN",
+"Aprendizaje federado con la clase Bruteforce."
+],
+"R0207": [
+"IN",
+"Inyección de fuerza bruta SSH con red neuronal en el borde."
+],
+"R0208": [
+"X3s",
+"«brute-force search» como punto de referencia."
+],
+"R0209": [
+"IN",
+"Intentos de inicio de sesión SSH por fuerza bruta detectados en canal lateral. Verificar el modelo de IA en TC (E6)."
+],
+"R0210": [
+"IN",
+"Detección de FTP-Patator con aprendizaje profundo."
+],
+"R0211": [
+"IN",
+"Control C2. Fuerza bruta HTTPS con conjunto de características de paquetes."
+],
+"R0212": [
+"IN",
+"Precisión específica para brute force (CIC-IDS-2017) con Random Forest y J48."
+],
+"R0213": [
+"IN",
+"Clase Brute Force (CICIDS2017) con benchmark de modelos."
+],
+"R0214": [
+"IN",
+"Fuerza bruta cifrada (HIKARI-2021) con aprendizaje automático."
+],
+"R0215": [
+"X3o",
+"Foco en DDoS; Brute Force solo se nombra como contenido del dataset."
+],
+"R0216": [
+"IN",
+"Dataset MQTT Spectrum con brute-force y modelos de aprendizaje."
+],
+"R0217": [
+"IN",
+"Aprendizaje automático frente a las reglas de Snort con FTP-Patator: línea base no IA (RQ4)."
+],
+"R0218": [
+"IN",
+"Exactitud por tipo de ataque, incluido Brute Force, con autoencoder."
+],
+"R0219": [
+"IN",
+"CNN-LSTM sobre telemetría en la nube con intentos de fuerza bruta. Caso límite: verificar la clase en TC."
+],
+"R0220": [
+"IN",
+"Isolation Forest, autoencoders y LSTM para brute force en bitácoras."
+],
+"R0221": [
+"X3s",
+"Teledetección; «brute-force matching» no es un ataque."
+],
+"R0222": [
+"IN",
+"F1 para FTP BruteForce (CICIDS2018) con autoencoders multivista."
+],
+"R0223": [
+"IN",
+"Dataset MQTT con fuerza bruta y aprendizaje automático."
+],
+"R0224": [
+"IN",
+"Precisión en la detección de fuerza bruta SSH con modelos de aprendizaje profundo."
+],
+"R0225": [
+"X3o",
+"DDoS de baja tasa; la fuerza bruta solo es contexto."
+],
+"R0226": [
+"IN",
+"Optimal Deep Belief Network sobre CICIDS2017, que contiene fuerza bruta. Verificar desagregación en TC."
+],
+"R0227": [
+"IN",
+"Exactitud específica para fuerza bruta (CICIOT2023) con aprendizaje federado."
+],
+"R0228": [
+"IN",
+"Preparación forense de red con IA y la categoría BruteForce (CICIoT2023). Relevante para RQ3."
+],
+"R0229": [
+"X3s",
+"Seguridad de forma de onda."
+],
+"R0230": [
+"X3s",
+"Aprendizaje de reglas; «brute-force direct approach» no es un ataque."
+],
+"R0231": [
+"IN",
+"Dataset MQTT con ataques, incluida la fuerza bruta, y clasificadores de aprendizaje automático."
+],
+"R0232": [
+"X3o",
+"Evaluación de vulnerabilidad de dispositivos médicos; los inicios de sesión fallidos son una variable, no el ataque detectado."
+],
+"R0234": [
+"IN",
+"Simulaciones con fuerza bruta en contenedores; SVM y XGBoost."
+],
+"R0235": [
+"X3c",
+"reCAPTCHA contra inicios de sesión automatizados; no detecta fuerza bruta con IA."
+],
+"R0236": [
+"IN",
+"CNN-BiLSTM que detecta Brute force en SDN."
+],
+"R0237": [
+"IN",
+"IDS con IA para la nube; fuerza bruta entre las clases (Random Forest)."
+],
+"R0238": [
+"IN",
+"Recall específico para BruteForce (CICIDS2017)."
+],
+"R0239": [
+"IN",
+"Control C4. CatBoost para fuerza bruta FTP y SSH."
+],
+"R0241": [
+"IN",
+"Honeypot SSH/HTTP centrado en adivinación de contraseñas con Isolation Forest."
+],
+"R0242": [
+"IN",
+"Clase dictionary brute force (CICIoT2023) con CNN-BiLSTM."
+],
+"R0243": [
+"IN",
+"Fuerza bruta entre las clases de aprendizaje profundo en IIoT."
+],
+"R0244": [
+"IN",
+"Clase BruteForce con aprendizaje por transferencia en VANET."
+],
+"R0245": [
+"IN",
+"F1 por clase para fuerza bruta en MongoDB (servicio de autenticación en red equivalente, I4)."
+],
+"R0246": [
+"IN",
+"Categoría Brute Force (CICIDS2017) con CNN."
+],
+"R0247": [
+"X3o",
+"Dirbusting (enumeración de directorios), no adivinación de credenciales."
+],
+"R0248": [
+"IN",
+"Control C1. Fuerza bruta FTP y SSH con aprendizaje profundo."
+],
+"R0249": [
+"IN",
+"Brute Force entre los ataques evaluados con aprendizaje federado continuo."
+],
+"R0250": [
+"IN",
+"Aprendizaje federado con CICIoT2023 y Edge-IIoTset, que contienen fuerza bruta. Verificar desagregación en TC."
+],
+"R0251": [
+"IN",
+"Fuerza bruta SSH y FTP con varios clasificadores."
+],
+"R0252": [
+"IN",
+"Fuerza bruta de contraseñas entre los ataques IoT con aprendizaje automático."
+],
+"R0253": [
+"X3c",
+"La fuerza bruta solo se cita como amenaza típica; el estudio trata de SHAP."
+],
+"R0254": [
+"IN",
+"Dataset MQTT con Brute-force y aprendizaje automático."
+],
+"R0255": [
+"IN",
+"TSANet clasifica Brute Force en Android."
+],
+"R0256": [
+"IN",
+"Fuerza bruta SSH y FTPS por payload (CIC-IDS-2017) con modelo profundo."
+],
+"R0257": [
+"IN",
+"Fuerza bruta SSH con Wazuh y OPNsense; el resumen nombra aprendizaje automático. Verificar en TC si hay modelo de IA (E6)."
+],
+"R0258": [
+"IN",
+"CIC-IoMT-2024 con fuerza bruta; red neuronal probabilística."
+],
+"R0259": [
+"X8",
+"Encuesta comparativa (el título dice «Comparative Survey»)."
+],
+"R0261": [
+"IN",
+"CNN que clasifica tipos de fuerza bruta."
+],
+"R0262": [
+"IN",
+"Honeynet con escenarios de fuerza bruta y XGBoost."
+],
+"R0263": [
+"IN",
+"Clase minoritaria Brute-Force (CICIoT2023) con ensamble."
+],
+"R0264": [
+"IN",
+"Generalización por clase, incluida la fuerza bruta, entre CIC-IDS2017 y 2018."
+],
+"R0265": [
+"IN",
+"MSCAD con fuerza bruta; aprendizaje profundo."
+],
+"R0266": [
+"X3c",
+"La fuerza bruta de contraseñas se mitiga con cifrado ASCON, no se detecta con IA."
+],
+"R0267": [
+"X3o",
+"Clasificación de malware IoT."
+],
+"R0268": [
+"IN",
+"VCNN que clasifica la clase Brute Force."
+],
+"R0269": [
+"X3c",
+"La fuerza bruta solo como contexto de botnets."
+],
+"R0270": [
+"X3c",
+"La fuerza bruta solo como contexto; vulnerabilidades web."
+],
+"R0271": [
+"X3o",
+"Defensa contra DoS; la fuerza bruta solo es contexto."
+],
+"R0272": [
+"IN",
+"IoMT con fuerza bruta; ensamble."
+],
+"R0273": [
+"IN",
+"Detección precisa de brute force en MQTT con TabNet."
+],
+"R0274": [
+"IN",
+"Fuerza bruta SSH con Random Forest y Snort."
+],
+"R0275": [
+"IN",
+"CICIoT2023 con Brute Force; CNN."
+],
+"R0276": [
+"IN",
+"Detección de fuerza bruta con aprendizaje automático."
+],
+"R0277": [
+"X3s",
+"Diagnóstico por resonancia magnética."
+],
+"R0278": [
+"IN",
+"Fuerza bruta contra API 5G con LSTM y aprendizaje por refuerzo."
+],
+"R0279": [
+"IN",
+"Seis datasets con fuerza bruta; marco híbrido."
+],
+"R0280": [
+"IN",
+"F1 para escenarios de fuerza bruta en un benchmark industrial e IoT."
+],
+"R0281": [
+"IN",
+"Evaluación entre días con brute-force (CIC-IDS2017)."
+],
+"R0282": [
+"IN",
+"Dataset MQTT con clase brute force; ensamble."
+],
+"R0283": [
+"IN",
+"Muestras adversarias que reducen la detección de fuerza bruta. Caso límite: verificar I3 en TC."
+],
+"R0284": [
+"IN",
+"Dataset con fuerza bruta; LSTM apilada convolucional."
+],
+"R0285": [
+"IN",
+"CICIoT2023 y Edge-IIoTset con fuerza bruta. Verificar desagregación en TC."
+],
+"R0286": [
+"IN",
+"Recall específico para brute-force (CICIDS2018)."
+],
+"R0287": [
+"IN",
+"Fuerza bruta SSH, Telnet y SMTP con aprendizaje automático."
+],
+"R0288": [
+"IN",
+"Fuerza bruta entre los ataques con PCA-DNN."
+],
+"R0289": [
+"IN",
+"Brute-Force (RT-IoT2022) con árboles regularizados."
+],
+"R0290": [
+"X3o",
+"DDoS; la fuerza bruta solo es contexto."
+],
+"R0291": [
+"IN",
+"Exactitud específica para Brute Force-Web y SSH-Brute Force (CSE-CIC-IDS2018)."
+],
+"R0292": [
+"X3o",
+"Sniffing GSM; no es adivinación de credenciales."
+],
+"R0293": [
+"IN",
+"Autoetiquetado con datasets que incluyen BruteForce. Verificar resultados por clase en TC."
+],
+"R0294": [
+"IN",
+"Detección de Patator con VAE en FPGA."
+],
+"R0295": [
+"IN",
+"Ataques de autenticación (IoTID20) con aprendizaje federado."
+],
+"R0296": [
+"IN",
+"CSE-CIC-IDS2018 con fuerza bruta; ensamble."
+],
+"R0297": [
+"IN",
+"Fuerza bruta SSH y FTP con autoencoder apilado."
+],
+"R0298": [
+"IN",
+"F1 específico para BruteForce (CICIoT2023) con XAI."
+],
+"R0299": [
+"IN",
+"Fuerza bruta en CICIDS2017 con varios modelos."
+],
+"R0300": [
+"IN",
+"Dataset MQTT con Bruteforce; IA predictiva."
+],
+"R0301": [
+"IN",
+"Ensamble GAN con CSE-CIC-IDS-2018, que contiene fuerza bruta."
+],
+"R0302": [
+"IN",
+"Ataques web con brute-force (CIC-IDS2017); CNN."
+],
+"R0303": [
+"IN",
+"Clase BruteForce (CICIDS2018) con LightGBM."
+],
+"R0304": [
+"IN",
+"Clasificación de fuerza bruta SSH con aprendizaje automático."
+],
+"R0305": [
+"IN",
+"Precisión y recall para Brute Force con CNN."
+],
+"R0306": [
+"IN",
+"CICIoT2023 con Brute Force; aprendizaje profundo con atención."
+],
+"R0307": [
+"X3s",
+"Recuperación de imágenes médicas."
+],
+"R0308": [
+"IN",
+"Clase BruteForce en VANET con aprendizaje profundo."
+],
+"R0309": [
+"IN",
+"InSDN con Brute Force Attack; KNN."
+],
+"R0310": [
+"IN",
+"FTP Bruteforce (CICIDS2018) con LLM."
+],
+"R0311": [
+"X3o",
+"Huella de botnets; la fuerza bruta solo es actividad asociada y no hay modelo de IA en el resumen."
+],
+"R0312": [
+"IN",
+"DBSCAN y autoencoder con datasets que contienen fuerza bruta."
+],
+"R0313": [
+"X3s",
+"Cuantización de redes."
+],
+"R0314": [
+"X3o",
+"Herramienta ofensiva de IA para hacer fuerza bruta; no detecta ni clasifica el ataque."
+],
+"R0315": [
+"X3o",
+"Inyección SQL ciega; no es adivinación de credenciales."
+],
+"R0316": [
+"X3c",
+"Cifrado ASCON resistente a fuerza bruta; no hay detección."
+],
+"R0317": [
+"IN",
+"Clasificadores de aprendizaje automático con brute force en IIoT."
+],
+"R0318": [
+"IN",
+"Escenarios de fuerza bruta con regresión logística en IoT."
+],
+"R0319": [
+"IN",
+"Detección de fuerza bruta con aprendizaje automático."
+],
+"R0320": [
+"IN",
+"Ensamble que predice Brute force (CICIDS)."
+],
+"R0321": [
+"IN",
+"ANN y autoencoder para fuerza bruta (CICIDS-2017)."
+],
+"R0322": [
+"IN",
+"SVM con la clase Brute Force (CICIDS2017); forense en la nube."
+],
+"R0323": [
+"X3s",
+"Cuántica y criptografía; no es un ataque de credenciales."
+],
+"R0324": [
+"IN",
+"Credential stuffing y account takeover en e-learning con Isolation Forest y LSTM."
+],
+"R0325": [
+"IN",
+"Fuerza bruta en IoT con aprendizaje automático y profundo."
+],
+"R0326": [
+"IN",
+"F1 específico para BruteForce (CICIoT2023) con XGBoost jerárquico."
+],
+"R0327": [
+"IN",
+"CICIoT2023 con Brute Force. Verificar desagregación en TC."
+],
+"R0328": [
+"IN",
+"F1 para Metasploit Brute Force SSH (RT-IoT2022)."
+],
+"R0329": [
+"X3s",
+"Fuzzing de JavaScript."
+],
+"R0330": [
+"IN",
+"Detección de fuerza bruta con aprendizaje automático."
+],
+"R0331": [
+"IN",
+"Clase Brute-Force con Random Forest."
+],
+"R0332": [
+"IN",
+"CICIoT2023 con Brute Force; árbol de decisión y Random Forest."
+],
+"R0333": [
+"IN",
+"Dataset propio con fuerza bruta SSH y FTP y modelos de aprendizaje automático."
+],
+"R0334": [
+"IN",
+"Dataset con SSH-BRUTE FORCE y FTP-BRUTE FORCE y aprendizaje automático."
+],
+"R0335": [
+"IN",
+"Detección de password spraying con grafos, XGBoost e Isolation Forest, y reconstrucción forense de la cadena de ataque. Relevante para RQ3."
+],
+"R0336": [
+"IN",
+"Detección por ataque, incluida la brute-force, con CNN-LSTM."
+],
+"R0337": [
+"IN",
+"CICIoT2023 con Brute Force; aprendizaje por refuerzo."
+],
+"R0338": [
+"IN",
+"Clase Brute Force Web con cuatro clasificadores."
+],
+"R0339": [
+"X3o",
+"Infiere credenciales por defecto de dispositivos (lado ofensivo); no detecta el ataque."
+],
+"R0348": [
+"IN",
+"Escenarios de inicio de sesión por fuerza bruta con Random Forest, SVM y XGBoost en honeypots."
+],
+"R0361": [
+"X3s",
+"Ciencia de materiales; «brute-force predictions» no es un ataque."
+],
+"R0372": [
+"IN",
+"CICIoT2023 con brute force; GNN."
+],
+"R0378": [
+"X3s",
+"Enrutamiento UAV; «brute-force search» no es un ataque."
+],
+"R0380": [
+"IN",
+"CSE-CIC-IDS2018 con fuerza bruta y password cracking; varios clasificadores."
+],
+"R0386": [
+"X3o",
+"Predice el riesgo de reutilización de contraseñas entre sitios con GNN; no detecta ataques en tráfico ni bitácoras (I3, I5)."
+],
+"R0401": [
+"X3s",
+"Selección de modelos; «brute-force approach» no es un ataque."
+],
+"R0421": [
+"X8",
+"Encuesta (survey) sobre comunicación de drones."
+],
+"R0429": [
+"X5",
+"Artículo de dataset (MQTTEEB-D) sin modelo de IA evaluado en el resumen (I5)."
+],
+"R0443": [
+"IN",
+"Detección de fuerza bruta (CIC-IDS 2018) con aprendizaje automático híbrido."
+],
+"R0479": [
+"XR",
+"Artículo retractado (PLOS ONE): no es una publicación arbitrada válida (I2)."
+],
+"R0495": [
+"X3s",
+"Semáforos; «brute-force search» no es un ataque."
+],
+"R0513": [
+"IN",
+"Ensamble con selección de características (CSE-CIC-IDS2018) para Brute force."
+],
+"R0517": [
+"IN",
+"Detección de brute force con LSTM-autoencoder y transformer."
+],
+"R0531": [
+"X6",
+"Fail2Ban, limitación de tasa y módulo Python de patrones, sin modelo de aprendizaje automático."
+],
+"R0532": [
+"IN",
+"Brute Force Authentication en MQTT con autoencoder y SVM."
+],
+"R0549": [
+"IN",
+"Aprendizaje profundo con CICIoT2023, que contiene fuerza bruta. Verificar desagregación en TC."
+],
+"R0569": [
+"IN",
+"Clase mqtt_bruteforce (MQTT-IoT-IDS2020) con KNN."
+],
+"R0578": [
+"X6",
+"Ajuste adaptativo del intervalo de detección, sin modelo de aprendizaje automático en el resumen."
+],
+"R0579": [
+"X3s",
+"«brute force algorithm» se usa como algoritmo de clasificación, no como ataque."
+],
+"R0592": [
+"IN",
+"Precursores de ransomware, incluidos intentos de autenticación por fuerza bruta, con XGBoost y Random Forest."
+],
+"R0595": [
+"IN",
+"Recall específico para brute force (CSE-CIC-IDS2018) con un sistema inteligente multicapa. Verificar el modelo de IA en TC (E6)."
+],
+"R0599": [
+"XR",
+"Artículo retractado: no es una publicación arbitrada válida (I2)."
+],
+"R0601": [
+"X6",
+"La fuerza bruta se contiene con Fail2Ban (reglas); k-means solo se usa para otro tráfico."
+],
+"R0609": [
+"X6",
+"Zeek y ELK sin modelo de aprendizaje automático."
+],
+"R0615": [
+"X3s",
+"Model checking; no es un estudio de detección."
+],
+"R0624": [
+"X3o",
+"Ataques de replay de autenticación por CSI, no adivinación de credenciales."
+],
+"R0639": [
+"IN",
+"CNN jerárquica que detecta Brute Force."
+],
+"R0645": [
+"IN",
+"CICIoT2023 con fuerza bruta. Verificar desagregación en TC."
+],
+"R0647": [
+"IN",
+"Pruebas con inicios de sesión por fuerza bruta y ensambles."
+],
+"R0655": [
+"IN",
+"Intentos de fuerza bruta en el ciclo de vida de la botnet; ResNet y ensambles."
+],
+"R0661": [
+"X6",
+"Honeypot SSH con bloqueo por intentos fallidos repetidos (reglas), sin aprendizaje automático."
+],
+"R0662": [
+"IN",
+"Métricas específicas para Metasploit Brute Force SSH (RT-IoT2022) con regresión logística."
+],
+"R0678": [
+"X3o",
+"Detección de exfiltración de datos; el credential stuffing solo se relaciona con los patrones."
+],
+"R0701": [
+"IN",
+"Evaluación consciente de fugas de datos con detección de brute-force (CIC-IDS-2017 y CSE-CIC-IDS2018). Relevante para RQ5."
+],
+"R0713": [
+"X3c",
+"Fuerza bruta y credential stuffing solo citados desde OWASP."
+],
+"R0746": [
+"X3s",
+"DDoS; «brute force» describe tácticas, no adivinación de credenciales."
+],
+"R0752": [
+"IN",
+"Algoritmo Hybrid Leap Boost (boosting) centrado en BF-FTP y BF-SSH."
+],
+"R0753": [
+"X6",
+"Suricata y OpenCanary sin modelo de aprendizaje automático."
+],
+"R0754": [
+"IN",
+"Selección de características por ataque en InSDN, incluida la fuerza bruta. Verificar el modelo en TC."
+],
+"R0761": [
+"X6",
+"Detección basada en reglas con priorización EPSS (el título lo indica)."
+],
+"R0764": [
+"X3o",
+"Detección temprana de bots IoT; la fuerza bruta solo es contexto."
+],
+"R0782": [
+"X3c",
+"La fuerza bruta solo se cita como ejemplo de ataque de un nodo malicioso."
+],
+"R0788": [
+"X6",
+"Detección de fuerza bruta SSH con modelado de redes de Petri, sin aprendizaje automático."
+],
+"R0789": [
+"X6",
+"IDS híbrido comparado con Snort; el resumen no describe ningún modelo de IA."
+],
+"R0795": [
+"IN",
+"Indicadores de bruteforcing en bitácoras clasificados con ensambles."
+],
+"R0800": [
+"IN",
+"Modelo entrenado que identifica credential stuffing y fuerza bruta en solicitudes HTTP."
+],
+"R0801": [
+"X8",
+"Propuesta arquitectónica sin evaluación ni métricas."
+],
+"R0810": [
+"X6",
+"Detección de abuso de API sin modelo de aprendizaje automático en el resumen."
+],
+"R0815": [
+"X6",
+"Autenticación colaborativa que detecta fuerza bruta mediante pistas, sin aprendizaje automático."
+],
+"R0826": [
+"X6",
+"Analítica descriptiva y visualización de un honeypot SSH, sin aprendizaje automático."
+],
+"R0835": [
+"IN",
+"Isolation Forest y Random Forest con la clase Brute Force (NSL-KDD)."
+],
+"R0847": [
+"X3o",
+"Ataques de desautenticación en agricultura inteligente."
+],
+"R0853": [
+"X3o",
+"Enrutamiento con aprendizaje por refuerzo; no detecta la fuerza bruta."
+],
+"R0855": [
+"IN",
+"Recall específico para BruteForce (CICIoT2023)."
+],
+"R0856": [
+"X3s",
+"«brute force method» como referencia de cálculo."
+],
+"R0860": [
+"X3s",
+"Computación cuántica; «brute force solutions» no es un ataque."
+],
+"R0862": [
+"IN",
+"Detección no supervisada por perfiles de clúster con FTP Brute Force (CICIDS-2018). Verificar en TC si hay modelo de aprendizaje (E6)."
+],
+"R0878": [
+"X3c",
+"Credential stuffing solo citado entre los problemas de seguridad en la nube."
+],
+"R0890": [
+"X3o",
+"Huella contextual de usuarios legítimos; no es detección de fuerza bruta."
+],
+"R0891": [
+"IN",
+"Isolation Forest sobre bitácoras con intentos de inicio de sesión. Caso límite: verificar I3 en TC."
+],
+"R0892": [
+"IN",
+"Zero trust con Isolation Forest que detecta fuerza bruta."
+],
+"R0896": [
+"X3o",
+"Simulador de fuerza bruta para medir la fortaleza de contraseñas; no detecta."
+],
+"R0901": [
+"IN",
+"Autenticación basada en riesgo con aprendizaje automático contra la toma de cuentas. Caso límite: verificar I3 en TC."
+],
+"R0907": [
+"IN",
+"Clases Bruteforce y Bruteforce-XML (HIKARI-2021) con Swin transformer."
+],
+"R0930": [
+"IN",
+"SLIPS detecta fuerza bruta SSH. Verificar en TC si usa modelos de aprendizaje automático (E6)."
+],
+"R0933": [
+"IN",
+"Dataset IoT con ataque de fuerza bruta sobre RTSP y componentes inteligentes. Verificar el modelo en TC."
+],
+"R0935": [
+"X3c",
+"La fuerza bruta solo se cita como ataque típico; anomalías de hardware."
+],
+"R0947": [
+"IN",
+"Errores reducidos para BruteForce (CIC IoT 2023) con gradient boosting."
+],
+"R0954": [
+"IN",
+"Clustering e Isolation Forest sobre datos de honeypot con fuerza bruta SSH."
+],
+"R0957": [
+"X3s",
+"«brute force search» no es un ataque."
+],
+"R0973": [
+"X3s",
+"Recomendación social."
+],
+"R0977": [
+"X3o",
+"Enrutamiento en redes de sensores; no detecta adivinación de credenciales."
+],
+"R0983": [
+"X6",
+"Lógica difusa, sin modelo de aprendizaje automático o profundo."
+],
+"R0991": [
+"X5",
+"Artículo de dataset (ACI-IoT-2023) sin modelo de IA evaluado en el resumen (I5)."
+],
+"R0992": [
+"X6",
+"SIEM con modelado algorítmico y reglas, sin aprendizaje automático nombrado."
+],
+"R0994": [
+"X8",
+"Encuesta sobre algoritmos de cadenas."
+],
+"R0998": [
+"X3s",
+"Ataque adversario a imágenes."
+],
+"R0999": [
+"X6",
+"Observación de honeypot Telnet, sin modelo de IA."
+],
+"R1000": [
+"X3s",
+"Generación de claves de capa física."
+],
+"R1005": [
+"X3o",
+"Biometría; no es detección de adivinación de credenciales."
+],
+"R1013": [
+"X3s",
+"Reidentificación de personas."
+],
+"R1014": [
+"IN",
+"IA generativa que detecta fuerza bruta SSH en un laboratorio."
+],
+"R1015": [
+"X3s",
+"Emparejamiento de imágenes."
+],
+"R1017": [
+"X3s",
+"Ataques adversarios a imágenes."
+],
+"R1024": [
+"IN",
+"Inicios de sesión por fuerza bruta en bitácoras de firewall con aprendizaje automático."
+],
+"R1029": [
+"IN",
+"Random Forest con InSDN, que incluye la clase de fuerza bruta. Verificar desagregación en TC."
+],
+"R1038": [
+"X3o",
+"Pentesting ofensivo con descifrado de contraseñas; no detecta."
+],
+"R1046": [
+"X3s",
+"Cáncer de mama."
+],
+"R1050": [
+"X6",
+"IDS de reglas y análisis de bitácoras para fuerza bruta SSH, sin aprendizaje automático en el resumen."
+],
+"R1065": [
+"IN",
+"Random Forest para tráfico de UAV con fuerza bruta. Verificar dataset y clase en TC."
+],
+"R1066": [
+"IN",
+"CSE-CIC-IDS2018 con Brute-force; metaheurística con clasificador."
+],
+"R1081": [
+"IN",
+"Isolation Forest sobre intentos fallidos de inicio de sesión para frenar la fuerza bruta."
+],
+"R1092": [
+"IN",
+"Datos de Cowrie con fuerza bruta de credenciales e Isolation Forest, SVM y ensamble."
+],
+"R1099": [
+"IN",
+"CSI de Wi-Fi para detectar fuerza bruta con varios clasificadores."
+],
+"R1112": [
+"IN",
+"Metasploit Brute Force SSH (RT-IoT2022) con regresión logística."
+],
+"R1118": [
+"X1",
+"Publicado en 2004, fuera del periodo."
+],
+"R1119": [
+"X1",
+"Publicado en 2020, fuera del periodo."
+],
+"R0005": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0134": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0138": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0158": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0233": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0240": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0260": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0506": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0507": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0508": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0509": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0510": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0514": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0516": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0519": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0520": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0523": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0524": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0526": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0527": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0534": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0535": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0536": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0539": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0542": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0545": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0546": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0547": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0548": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0550": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0551": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0552": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0556": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0559": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0561": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0562": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0563": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0564": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0567": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0568": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0570": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0572": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0573": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0574": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0575": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0577": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0580": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0581": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0582": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0583": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0584": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0585": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0586": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0587": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0588": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0589": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0590": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0593": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0594": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0596": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0597": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0598": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0602": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0603": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0604": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0605": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0606": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0608": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0610": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0611": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0612": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0613": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0614": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0616": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0620": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0621": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0623": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0626": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0627": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0628": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0630": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0631": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0632": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0633": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0634": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0640": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0641": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0643": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0644": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0648": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0649": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0650": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0652": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0653": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0654": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0656": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0657": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0659": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0660": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0663": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0664": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0665": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0667": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0668": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0671": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0674": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0675": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0676": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0677": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0681": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0682": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0684": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0686": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0688": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0689": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0690": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0691": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0693": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0694": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0695": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0697": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0698": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0700": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0702": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0703": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0704": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0705": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0706": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0708": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0709": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0711": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0712": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0716": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0717": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0718": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0719": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0720": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0721": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0722": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0723": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0724": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0725": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0726": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0728": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0730": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0731": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0732": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0733": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0736": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0737": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0738": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0739": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0742": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0743": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0744": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0745": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0747": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0748": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0749": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0750": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0751": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0755": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0756": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0757": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0758": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0759": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0760": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0762": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0763": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0765": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0766": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0771": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0774": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0775": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0777": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0778": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0779": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0780": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0781": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0783": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0784": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0785": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0790": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0791": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0792": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0793": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0794": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0796": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0797": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0798": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0803": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0804": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0805": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0806": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0807": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0808": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0813": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0816": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0818": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0819": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0820": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0821": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0824": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0827": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0831": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0832": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0833": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0836": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0837": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0838": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0839": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0841": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0842": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0843": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0844": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0850": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0851": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0852": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0857": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0861": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0863": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0864": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0865": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0866": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0867": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0868": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0869": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0870": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0874": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0875": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0876": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0877": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0879": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0881": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0882": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0884": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0885": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0886": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0887": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0889": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0893": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0895": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0898": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0899": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0900": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0902": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0903": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0904": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0905": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0906": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0908": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0909": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0912": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0913": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0915": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0916": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0917": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0919": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0920": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0921": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0922": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0923": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0924": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0926": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0927": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0928": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0929": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0931": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0932": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0934": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0936": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0937": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0938": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0939": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0940": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0942": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0943": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0944": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0945": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0946": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0949": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0950": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0952": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0953": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0955": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0956": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0958": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0959": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0960": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0961": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0962": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0963": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0964": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0965": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0966": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0967": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0968": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0969": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0971": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0972": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0974": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0975": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0976": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0978": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0979": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0980": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0981": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0982": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0984": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0985": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0986": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0987": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0988": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0989": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0990": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0993": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0995": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0996": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R0997": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1001": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1002": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1003": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1004": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1006": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1007": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1008": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1009": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1010": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1011": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1012": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1016": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1018": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1019": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1022": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1025": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1026": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1027": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1028": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1030": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1031": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1033": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1036": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1040": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1044": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1047": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1048": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1049": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1051": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1052": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1055": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1056": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1057": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1058": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1060": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1062": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1063": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1064": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1069": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1071": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1074": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1075": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1079": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1080": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1082": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1083": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1086": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1087": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1088": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1089": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1090": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1091": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1093": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1094": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1097": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1098": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1100": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1102": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1103": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1104": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1106": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1107": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1110": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1111": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1113": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1114": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+],
+"R1117": [
+"X3n",
+"El título y el resumen no nombran ningún ataque de adivinación de credenciales (fuerza bruta, diccionario, password spraying, credential stuffing ni intentos de inicio de sesión)."
+]
+}

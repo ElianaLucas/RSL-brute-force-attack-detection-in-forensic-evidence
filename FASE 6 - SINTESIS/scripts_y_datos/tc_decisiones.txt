@@ -1,0 +1,39 @@
+R0012|IN||p. 5 (Tabla 4)|Exactitud por clase de la CNN sobre imágenes generadas con GAN a partir de CICIDS2017: Brute Force 89,4 % (Tabla 4, p. 5). La fuerza bruta es una clase propia con resultado desagregado.
+R0020|IN||p. 23 (tabla por dataset)|Métricas específicas para Brute force en IoT-23, UNSW-NB15 y CICIDS2017 (p. 23); clasificación multiclase (p. 17).
+R0032|EX|E7|pp. 6-7|Solo métrica global (ROC-AUC 0,95); la fuerza bruta lenta se comenta cualitativamente como falso negativo, sin resultado desagregado (pp. 6-7).
+R0065|IN||pp. 12, 15-16|Escenario SSH Bruteforce con Hydra (p. 12); tabla de clasificación por ataque con SSH Bruteforce (p. 16) y tiempo de detección (p. 15). LLM con SDN y Kubernetes.
+R0067|EX|E7|pp. 1-2, 6|La fuerza bruta RTSP solo forma parte del conjunto de ataques; la clasificación es binaria (anomalía y normal), sin resultado desagregado.
+R0075|IN||pp. 7-8|Clase Password Guessing con F1 del 32 % (pp. 7-8) en red Thread IoT con autoencoder. I4: servicio de autenticación de red equivalente (commissioning de Thread); caso límite señalado.
+R0078|IN||pp. 10-11 (Fig. 2)|Evaluación centrada en un escenario de fuerza bruta: detección de intentos de conexión, similitud del 91-94 % y FPR del 5 % (p. 10); IDS con LLM en el borde.
+R0079|EX|E7|pp. 1-6|Clase mqtt_bruteforce en clasificación multiclase (p. 6), pero el texto no reporta métricas por clase para la fuerza bruta (solo globales). Revisar las figuras si se apela.
+R0088|EX|E7|pp. 7, 14|La fuerza bruta solo aparece en la descripción del dataset; la matriz de confusión es binaria (benigno o ataque, p. 14).
+R0118|EX|E7|texto completo|El texto completo no menciona la fuerza bruta en métodos ni en resultados; se centra en DoS.
+R0124|EX|E6|p. 13|Los ataques de autenticación SSH los detecta Fail2Ban (reglas), y la IA solo interviene en la decisión de mitigación (p. 13); la detección de fuerza bruta no usa un modelo de aprendizaje.
+R0147|IN||pp. 15-16 (Tabla 4)|Tabla 4 «Brute Force attack detection» con exactitud, precisión, recall, F1 y DR por enfoque (p. 16); etiqueta BF = FTP- y SSH-Patator (p. 15).
+R0154|EX|E7|pp. 8-10|La fuerza bruta SSH y FTP aparece en la distribución del dataset (p. 10), pero los resultados se reportan de forma agregada, sin desagregar la clase.
+R0155|IN||pp. 32-33, 46, 53-55|Experto CNN específico para fuerza bruta (pp. 32-33, 46) con F1 propio (77,67 % en CICIoT2023 y 75,16 % en IoT-Flock, p. 55).
+R0168|IN||p. 15|Matriz de confusión y AUC por clase: BruteForce AUC 0,9993 (p. 15); lift por clase (p. 17).
+R0179|IN||p. 8 (tabla por ataque)|Precisión, recall y F1 por ataque para Bruteforce en MQTTEEB-D con RF (0,99), MLP y RNN (p. 8).
+R0187|IN||p. 26|F1 por clase: Brute Force 0,951, con su soporte, en una tabla comparativa (p. 26).
+R0201|IN||pp. 10-11, 13|Clase Brute force (InSDN) en clasificación multiclase (p. 10); matrices de confusión multiclase con vistas por clase (pp. 11, 13). Verificar en la extracción los valores de la figura.
+R0202|EX|E7|pp. 4, 7|MetasploitBruteForceSSH aparece en el dataset (p. 4), pero no se reporta un resultado desagregado para esa clase.
+R0227|IN||pp. 8-9|Modelo específico para fuerza bruta en CICIoT2023, exactitud del 98,25 % (resumen; pp. 8-9).
+R0228|IN||pp. 6-8 (Tablas V y VII)|Reporte por clase: BruteForce con P 0,0475, R 0,4098, F1 0,0852 y AUC 0,950 (pp. 6-7); cota de preservación de evidencia forense (Tabla VII, p. 8). Relevante para RQ3.
+R0238|IN||p. 7 (Tablas V-VII)|Recall específico para BruteForce con RF y XGBoost según el método de aumento (p. 7).
+R0245|IN||p. 17|F1 por clase: password attacks 0,9942 (p. 17); detección en MongoDB y TON_IoT.
+R0248|IN||pp. 3-5|Control C1. Solo fuerza bruta FTP y SSH de CSE-CIC-IDS2018 (p. 3); exactitud del 99,9 %, F1 del 98,3 % (p. 5).
+R0258|IN||p. 18 (Fig. 11)|Recall por tipo de ataque: BF identificado 99 de 100 veces (p. 18), CIC-IoMT-2024.
+R0265|EX|E7|pp. 6-7|La clase Brute Force aparece en MSCAD (p. 7), pero los resultados se presentan de forma global, sin desagregar la fuerza bruta.
+R0295|EX|E7|p. 19|Los intentos de autenticación falsos aparecen en IoTID20 (p. 19), sin resultados desagregados para un ataque de adivinación de credenciales.
+R0296|EX|E7|pp. 6-8|La fuerza bruta solo aparece en la tabla conceptual de vulnerabilidades; la matriz de confusión es binaria (p. 8).
+R0300|IN||pp. 15, 18, 21|Matrices de confusión con la clase Bruteforce (p. 15: más del 60 % se confunde con DoS entre datasets; p. 18) y detección en vivo con un 99,76 % de confianza (p. 21).
+R0302|IN||p. 33|F1 por clase: Brute Force 0,94 (CNN), 0,90 (DNN) y 0,70 (LSTM) (p. 33).
+R0312|EX|E7|pp. 5-7|Bruteforce solo figura entre las clases de los datasets (p. 5); los resultados se reportan de forma agregada en tablas y matrices (p. 7).
+R0324|EX|E7|p. 1|El credential stuffing solo se menciona en la introducción; los resultados no tratan la clase.
+R0325|IN||pp. 11, 13-14|Clasificación Normal, Brute Force (RTSP) y Flood con matrices de confusión por clase (pp. 13-14).
+R0326|IN||pp. 15-16 (Tablas 8-9)|F1 de BruteForce por modelo y por pliegue (0,64 con la propuesta; pp. 15-16).
+R0335|IN||pp. 11, 13|P, R y F1 por clase en las 34 clases de CICIoT2023 (Fig. 8, p. 11); password spraying mediante umbrales temporales (p. 13). Verificar los valores de la figura en la extracción.
+R0336|IN||p. 7|Tabla por ataque: Brute-force con exactitud del 97,95 % y F1 del 97,92 % (p. 7).
+R0338|IN||p. 6 (Tablas III-V)|Matrices de confusión con la clase Brute Force-Web para CN2, LR y RF (p. 6).
+R0443|IN||p. 8 (Tabla 1)|Tabla 1 por ataque: Brute Force con exactitud del 98,7 % y F1 del 98,6 % (p. 8).
+R0639|IN||pp. 7-8 (Tabla 6)|Tabla 6, resultados para el ataque Brute Force, y medidas por ataque (p. 7).
